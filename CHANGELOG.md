@@ -2,6 +2,24 @@
 
 All notable changes to **ZX Hyper** are documented in this file.
 
+## [v1.0.2] - 2026-12-26
+
+### UI, Accessibility & Polish
+- **Material 3 48dp touch targets & TalkBack semantics**
+  - Upgraded icon buttons, action chips, filter chips, segmented controls, FAQ rows, copy/star buttons, and inline links to meet the 48×48dp minimum touch target without altering visual density.
+  - Added checkable/checked state announcements on app picker rows, selection states on filter chips and segmented controls, expand/collapse actions on FAQ accordions, heading semantics on section titles, and hidden decorative icons from TalkBack.
+- **Search UX & visual consistency**
+  - Added one-tap clear buttons (`ui_close`) to the Home app search, Hidden HyperOS settings search, and Activity Explorer search.
+  - Upgraded Activity Explorer with a matching glass search bar, card-grouped rows with dividers, and checkable filled/outline favourite stars.
+  - Deduplicated the Android version chip on the Device tab when ROM name matches Android version, and updated the Privacy row value to `No telemetry`.
+- **Light theme contrast & adaptivity**
+  - Fixed hardcoded dark/low-contrast colors across the game-check dialog, Onboarding intro card & pacing lanes, About link buttons, and violet/indigo icon badges.
+  - Added landscape cutout/system-bar left/right insets, IME keyboard bottom inset handling (and auto-hiding the floating nav bar while typing), and centered max-width layout (`600dp` content / `440dp` nav bar) for tablets and landscape viewports.
+  - Added Android 13+ Predictive Back (`OnBackInvokedCallback`) and Reduce Motion support to Onboarding and `CheckPage` gauge, plus font-scale-aware buttons and custom-view text paints.
+- **Performance & testing**
+  - Precomputed and cached gradients in `PhoneArt` so `onDraw()` performs zero shader allocations per frame.
+  - Updated `ScreensTest` for v1.0.1+ and expanded `A11yTest` (125/125 unit tests passing).
+
 ## [v1.0.1] - 2026-12-26
 
 ### Fixed & Changed

@@ -1,0 +1,4 @@
+- Improved UI accessibility: 48dp touch targets, TalkBack checkable/expandable semantics, and Reduce Motion support
+- Added one-tap clear buttons to search bars and upgraded Activity Explorer layout
+- Fixed light theme contrast issues, duplicate Android chip on Device tab, and landscape/tablet/IME insets
+- Cached PhoneArt shaders for zero per-frame allocations in onDraw
