@@ -53,6 +53,7 @@ final class AboutPage {
         hero.setPadding(dp(4), dp(4), dp(4), dp(4));
         ImageView icon = new ImageView(a);
         icon.setImageResource(Plus.iconPreview(a));
+        Motion.pressable(icon, 0.92f);
         hero.addView(icon, new LinearLayout.LayoutParams(dp(60), dp(60)));
         LinearLayout hc = new LinearLayout(a);
         hc.setOrientation(LinearLayout.VERTICAL);
@@ -83,6 +84,7 @@ final class AboutPage {
         footer.setGravity(Gravity.CENTER);
         footer.setPadding(0, dp(14), 0, 0);
         root.addView(footer, UiHelper.matchWrap(a, 0));
+        Motion.stagger(root, 7);
         return root;
     }
 
@@ -400,12 +402,12 @@ final class AboutPage {
         new Thread(() -> {
             HttpURLConnection conn = null;
             try {
-                URL url = new URL("https://api.github.com/repos/Rohan-Reyes/Hyper120/releases/latest");
+                URL url = new URL("https://api.github.com/repos/zzxxzzxxzx/ZX-Hyper/releases/latest");
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
                 conn.setRequestProperty("Accept", "application/vnd.github+json");
-                conn.setRequestProperty("User-Agent", "Hyper120/" + currentVer);
+                conn.setRequestProperty("User-Agent", "ZX-Hyper/" + currentVer);
                 if (conn.getResponseCode() != 200) throw new RuntimeException("HTTP " + conn.getResponseCode());
                 BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                 StringBuilder sb = new StringBuilder();

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZXHyper" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/ZXHyper.WindowAnim</item>
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+
+    <style name="ZXHyper.WindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/m3_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/m3_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/m3_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/m3_close_exit</item>
+    </style>
+
+    <style name="ZXHyper.SheetAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/m3_sheet_enter</item>
+        <item name="android:windowExitAnimation">@anim/m3_sheet_exit</item>
+    </style>
+</resources>

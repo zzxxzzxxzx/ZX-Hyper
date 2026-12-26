@@ -13,7 +13,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Tells users when a newer Hyper120 is out.
+ * Tells users when a newer ZX Hyper is out.
  *
  * Source: https://hyper120.aten-systems.site/version.json (web/version.json in the repo — update it
  * AFTER the GitHub release is live, that's what switches the prompt on). Falls back to the GitHub
@@ -21,7 +21,7 @@ import org.json.JSONObject;
  */
 final class UpdateChecker {
     static final String SITE_URL = "https://hyper120.aten-systems.site/version.json";
-    static final String GITHUB_URL = "https://api.github.com/repos/Rohan-Reyes/Hyper120/releases/latest";
+    static final String GITHUB_URL = "https://api.github.com/repos/zzxxzzxxzx/ZX-Hyper/releases/latest";
     static final String DEFAULT_DOWNLOAD = "https://hyper120.aten-systems.site/download?src=app";
     private static final String PREFS = "game_120hz_prefs";
     private static final String K_LAST = "upd_last_check_ms";
@@ -129,7 +129,7 @@ final class UpdateChecker {
         try {
             conn.setConnectTimeout(5000);
             conn.setReadTimeout(5000);
-            conn.setRequestProperty("User-Agent", "Hyper120/" + FpsApplier.appVersion(c));
+            conn.setRequestProperty("User-Agent", "ZX-Hyper/" + FpsApplier.appVersion(c));
             conn.setRequestProperty("Accept", "application/json");
             if (conn.getResponseCode() != 200) throw new RuntimeException("HTTP " + conn.getResponseCode());
             try (InputStream in = conn.getInputStream()) {

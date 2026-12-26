@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build, sign and (optionally) install Hyper120.  Usage: tools/build.sh [--install]
+# Build, sign and (optionally) install ZX Hyper.  Usage: tools/build.sh [--install]
 # Needs JDK 17+ and the Android SDK (ANDROID_HOME, or sdk.dir in local.properties).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,16 +19,16 @@ command -v cygpath >/dev/null && KEYDIR="$(cygpath -m "$KEYDIR")"   # Java on Wi
 if [[ -f "$KEYDIR/release.jks" && -f "$KEYDIR/lineage.bin" ]]; then
   "$SIGN" sign --ks "$KEYDIR/legacy-debug.jks" --ks-pass pass:android --key-pass pass:android \
     --next-signer --ks "$KEYDIR/release.jks" --ks-pass "file:$KEYDIR/release.pass" \
-    --lineage "$KEYDIR/lineage.bin" --out build/Hyper120.apk build/aligned.apk
+    --lineage "$KEYDIR/lineage.bin" --out build/ZX-Hyper.apk build/aligned.apk
   echo "signed with release key (rotation from legacy key)"
 else
   [[ -f build/debug.jks ]] || keytool -genkeypair -keystore build/debug.jks -storepass android -keypass android \
-    -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Hyper120 debug" 2>/dev/null
+    -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ZX Hyper debug" 2>/dev/null
   "$SIGN" sign --ks build/debug.jks --ks-pass pass:android --key-pass pass:android \
-    --out build/Hyper120.apk build/aligned.apk
+    --out build/ZX-Hyper.apk build/aligned.apk
   echo "signed with a local debug key"
 fi
-echo "built build/Hyper120.apk"
+echo "built build/ZX-Hyper.apk"
 if [[ "${1:-}" == "--install" ]]; then
-  "$SDK/platform-tools/adb$EXE" install -r build/Hyper120.apk
+  "$SDK/platform-tools/adb$EXE" install -r build/ZX-Hyper.apk
 fi

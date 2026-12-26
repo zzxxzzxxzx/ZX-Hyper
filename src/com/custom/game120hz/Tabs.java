@@ -95,18 +95,25 @@ final class Tabs {
         LayerDrawable ld = (LayerDrawable) bar.getBackground();
         ClipDrawable clip = (ClipDrawable) ld.getDrawable(1);
         ((GradientDrawable) clip.getDrawable()).setColor(color);
+        Object old = bar.getTag(R.id.motion_bar);
+        if (old instanceof android.animation.ValueAnimator) ((android.animation.ValueAnimator) old).cancel();
         int to = Math.round(Math.max(0, Math.min(1, frac)) * 10000);
+        if (!Motion.enabled()) {
+            clip.setLevel(to);
+            return;
+        }
         android.animation.ValueAnimator an = android.animation.ValueAnimator.ofInt(clip.getLevel(), to);
-        an.setDuration(700);
-        an.setInterpolator(Motion.EASE_OUT);
+        an.setDuration(Motion.DUR_LONG_2);
+        an.setInterpolator(Motion.M3_EMPHASIZED_DECEL);
         an.addUpdateListener(x -> clip.setLevel((Integer) x.getAnimatedValue()));
+        bar.setTag(R.id.motion_bar, an);
         an.start();
     }
 
     /** Copies text to the clipboard with a toast. */
     static void copy(Activity a, String text) {
         android.content.ClipboardManager cm = (android.content.ClipboardManager) a.getSystemService(Activity.CLIPBOARD_SERVICE);
-        if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Hyper120", text));
+        if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("ZX Hyper", text));
         android.widget.Toast.makeText(a, a.getString(R.string.copied), android.widget.Toast.LENGTH_SHORT).show();
     }
 

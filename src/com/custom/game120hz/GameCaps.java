@@ -20,7 +20,7 @@ import org.json.JSONObject;
 /**
  * Known frame-rate limits of games on Android.
  *
- * Hyper120 lifts HyperOS's display cap, but a game still renders no faster than its own engine
+ * ZX Hyper lifts HyperOS's display cap, but a game still renders no faster than its own engine
  * allows, and many games only offer 90/120 on phones the developer has approved.
  *
  * Source of truth is data/games.json (tools/sync_games.py). The APK bundles a copy in
@@ -95,7 +95,7 @@ final class GameCaps {
                 conn = (HttpURLConnection) new URL(REMOTE_URL).openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
-                conn.setRequestProperty("User-Agent", "Hyper120/" + FpsApplier.appVersion(app));
+                conn.setRequestProperty("User-Agent", "ZX-Hyper/" + FpsApplier.appVersion(app));
                 if (conn.getResponseCode() != 200) return;
                 String body;
                 try (InputStream in = conn.getInputStream()) {

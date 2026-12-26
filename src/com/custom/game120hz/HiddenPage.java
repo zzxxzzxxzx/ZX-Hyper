@@ -412,6 +412,15 @@ final class HiddenPage {
         if (!favs.remove(key)) favs.add(key);
         prefs.edit().putStringSet(KEY_FAVS, new HashSet<>(favs)).apply();
         star.toggle();
+        if (Motion.enabled()) {
+            star.animate().cancel();
+            star.setScaleX(0.72f);
+            star.setScaleY(0.72f);
+            star.setRotation(-20f);
+            star.animate().scaleX(1f).scaleY(1f).rotation(0f)
+                .setDuration(Motion.DUR_MEDIUM_2)
+                .setInterpolator(Motion.SPRING_EXPRESSIVE_FAST).start();
+        }
         Motion.tick(star);
         filter();
     }
@@ -426,7 +435,7 @@ final class HiddenPage {
         boolean anyFav = false;
         for (Group g : groups) for (Row r : g.rows) anyFav |= favs.contains(r.setting.key);
         if (!anyFav && FAVS.equals(selected)) selected = ALL;
-        favChip.setVisibility(anyFav ? View.VISIBLE : View.GONE);
+        Motion.morphVisibility(favChip, anyFav);
         String q = fold(search.getText().toString().trim());
         String view = q.isEmpty() ? selected : ALL;   // typing looks through everything
         int total = 0;
@@ -444,7 +453,11 @@ final class HiddenPage {
             total += shown;
         }
         empty.setVisibility(total == 0 ? View.VISIBLE : View.GONE);
-        for (TextView c : chips) styleChip(c, ("goal:" + view).equals(c.getTag()));
+        for (TextView c : chips) {
+            boolean was = c.isSelected(), now = ("goal:" + view).equals(c.getTag());
+            styleChip(c, now);
+            if (!was && now && c.isAttachedToWindow()) Motion.popBadge(c);
+        }
     }
 
     /** Keeps the page tall enough for where it is scrolled to, so a shorter result list can't yank it. */

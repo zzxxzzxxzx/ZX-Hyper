@@ -1,6 +1,6 @@
 name: Release build
 
-# A version tag builds, tests and signs Hyper120.apk and prepares a DRAFT release.
+# A version tag builds, tests and signs ZX-Hyper.apk and prepares a DRAFT release.
 # Nothing is public until the maintainer presses Publish on it.
 on:
   push:
@@ -23,6 +23,24 @@ jobs:
         run: |
           v=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' build.gradle.kts)
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, app $v"; exit 1; }
+      - name: Cache Robolectric SDK jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: robolectric-sdk-15-8.1.0-v1
+      - name: Pre-fetch Robolectric SDK jars
+        run: |
+          for VER in 15-robolectric-13954326-i7 8.1.0-robolectric-4611349-i7; do
+            DIR="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$VER"
+            mkdir -p "$DIR"
+            BASE="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$VER"
+            for EXT in pom pom.sha1 jar jar.sha1; do
+              FILE="android-all-instrumented-$VER.$EXT"
+              if [ ! -f "$DIR/$FILE" ]; then
+                curl -sSL --fail -o "$DIR/$FILE" "$BASE/$FILE"
+              fi
+            done
+          done
       - name: Test
         run: chmod +x gradlew && ./gradlew testGithubDebugUnitTest --console=plain
       - name: Signing key
@@ -37,11 +55,11 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" > /dev/null
           HYPER120_KEYS="$RUNNER_TEMP/keys" bash tools/build.sh | tee build.log
           grep -q "signed with release key" build.log
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify build/Hyper120.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify build/ZX-Hyper.apk
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/Hyper120.apk --draft --verify-tag --title "Hyper120 $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" build/ZX-Hyper.apk --draft --verify-tag --title "ZX Hyper $GITHUB_REF_NAME" --generate-notes
       - name: Remove the key
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"

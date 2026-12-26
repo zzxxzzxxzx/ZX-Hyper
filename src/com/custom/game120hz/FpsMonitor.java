@@ -49,7 +49,7 @@ class FpsMonitor {
     private static final String DUMP = "dumpsys SurfaceFlinger --timestats -dump -clear | grep -E -A1 "
         + "'^(uid|layerName|totalFrames) =|^present2present histogram'";
     private static final String SYSTEM_LAYERS = "StatusBar|NavigationBar|GestureStub|Wallpaper|ScreenDecor|"
-        + "Splash|InputMethod|ShellDropTarget|Hyper120|PointerLocation|NotificationShade|FloatingIcon";
+        + "Splash|InputMethod|ShellDropTarget|Hyper120|ZX Hyper|PointerLocation|NotificationShade|FloatingIcon";
 
     /** Last app measured in Live mode and its rolling average, for game reports. */
     static volatile String lastPkg = "";

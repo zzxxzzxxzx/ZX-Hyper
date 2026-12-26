@@ -343,7 +343,7 @@ final class Glass {
     /** A ROM's GPU stack refused the shader: frosted glass for the rest of this process. */
     static void lensFailed(RuntimeException e) {
         lensBroken = true;
-        android.util.Log.w("Hyper120", "glass lens off: " + e);
+        android.util.Log.w("ZXHyper", "glass lens off: " + e);
     }
 
     static Surface surface(float density, float radiusDp) { return new Surface(density, radiusDp, 0, false, 0, 0); }

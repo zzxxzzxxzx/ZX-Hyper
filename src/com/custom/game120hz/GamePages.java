@@ -51,6 +51,7 @@ final class GamePages {
         });
         LinearLayout r = UiHelper.row(h, icon, color, title, sub, sw, null);
         r.setOnClickListener(v -> sw.toggle());
+        Motion.pressable(r, 0.985f);
         return r;
     }
 
@@ -83,6 +84,7 @@ final class GamePages {
         TextView go = UiHelper.button(h, h.getString(R.string.auto_pick), R.drawable.ui_grid, false, v -> h.openApps());
         ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = UiHelper.dp(h, 14);
         c.addView(go);
+        Motion.stagger(c, 6);
         Subpages.open(h, c);
     }
 

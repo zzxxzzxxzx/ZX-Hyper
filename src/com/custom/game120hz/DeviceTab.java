@@ -93,6 +93,7 @@ final class DeviceTab {
             v -> { if (Shell.state(a) == Shell.READY) showDetails(); else ToolsTab.showShizukuSetup(a); });
         root.addView(Tabs.grid(a, 2, tDisplay, tBattery, tThermal, tRam, tStorage, tSoc, tStack, tShell));
         refreshLive();
+        Motion.stagger(root, 6);
         return root;
     }
 
@@ -117,7 +118,11 @@ final class DeviceTab {
 
     private static void setValue(View tile, String v) {
         TextView t = Tabs.valueOf(tile);
-        if (t != null && !v.contentEquals(t.getText())) t.setText(v);
+        if (t != null && !v.contentEquals(t.getText())) {
+            boolean hadText = t.getText().length() > 0;
+            t.setText(v);
+            if (hadText && t.isAttachedToWindow()) Motion.popBadge(t);
+        }
     }
 
     private void refreshLive() {

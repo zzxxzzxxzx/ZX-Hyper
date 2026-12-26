@@ -49,7 +49,7 @@ public class AutomationReceiver extends BroadcastReceiver {
             if (FpsApplier.isAutoEnabled(c)) Auto120Service.start(c);
             else c.stopService(svc);
         } catch (Exception e) {   // bad extras, or Android refused a background service start
-            Log.w("Hyper120", "automation: " + e);
+            Log.w("ZXHyper", "automation: " + e);
         }
         Hyper120Widget.updateAll(c);
         Hyper120TileService.requestTileSync(c);

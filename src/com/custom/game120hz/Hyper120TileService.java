@@ -8,7 +8,7 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import java.util.Set;
 
-/** Quick Settings tile to toggle Hyper120 background override and show target FPS. */
+/** Quick Settings tile to toggle ZX Hyper background override and show target FPS. */
 public class Hyper120TileService extends TileService {
 
     public static void requestTileSync(Context ctx) {

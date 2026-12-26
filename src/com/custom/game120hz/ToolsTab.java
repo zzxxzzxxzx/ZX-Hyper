@@ -94,6 +94,7 @@ final class ToolsTab {
             section(R.string.features_personalise);
             root.addView(Tabs.grid(a, 3, personal));
         }
+        Motion.stagger(root, 6);
         return root;
     }
 
@@ -186,7 +187,7 @@ final class ToolsTab {
         else UiHelper.openUrl(a, Shell.SHIZUKU_URL);
     }
 
-    /** Step-by-step: install Shizuku, start it with Wireless debugging, allow Hyper120. */
+    /** Step-by-step: install Shizuku, start it with Wireless debugging, allow ZX Hyper. */
     static void showShizukuSetup(Activity a) {
         final Subpages.Handle[] h = new Subpages.Handle[1];
         LinearLayout c = new LinearLayout(a);
@@ -512,6 +513,7 @@ final class ToolsTab {
         TextView close = UiHelper.button(a, s(R.string.dlg_close), 0, false, v -> h[0].dismiss());
         ((LinearLayout.LayoutParams) close.getLayoutParams()).topMargin = dp(14);
         c.addView(close);
+        Motion.stagger(c, 5);
         h[0] = Subpages.page(a, c);
         h[0].show();
     }
@@ -757,6 +759,7 @@ final class ToolsTab {
         TextView close = UiHelper.button(a, s(R.string.dlg_close), 0, false, v -> h[0].dismiss());
         ((LinearLayout.LayoutParams) close.getLayoutParams()).topMargin = dp(14);
         c.addView(close);
+        Motion.stagger(c, 5);
         h[0] = Subpages.page(a, c);
         h[0].show();
     }
@@ -800,7 +803,7 @@ final class ToolsTab {
         CheckRun run = new CheckRun(slot, again);
         List<Item> results = run.results;
 
-        // Hyper120 setup
+        // ZX Hyper setup
         int sys = FpsApplier.getSystemRefreshSetting(a), max = FpsApplier.getMaxSupportedFps(a);
         results.add(new Item(G_SETUP, sys <= 0 || sys >= max, false, s(R.string.chk_display),
             sys > 0 ? s(R.string.chk_display_val, sys, max) : s(R.string.dev_unknown)));
@@ -931,7 +934,7 @@ final class ToolsTab {
             Motion.enter(card, 0);
         }
 
-        /** 60 → 90 → 120/144: asks PowerKeeper for each rate on Hyper120's own window and measures frames. */
+        /** 60 → 90 → 120/144: asks PowerKeeper for each rate on ZX Hyper's own window and measures frames. */
         void sweep(int[] r) {
             rates = r;
             for (int fps : rates) {
@@ -1014,7 +1017,7 @@ final class ToolsTab {
             counts.addView(Tabs.chip(a, "\u2713 " + s(R.string.chk_healthy_n, ok), UiHelper.COL_TEAL));
             if (warn + bad > 0) counts.addView(Tabs.chip(a, "! " + s(R.string.chk_attention_n, warn + bad), bad > 0 ? UiHelper.COL_ERROR : UiHelper.COL_WARN));
             summary.setVisibility(View.VISIBLE);
-            Motion.enter(summary, 0);
+            Motion.sharedAxisZ(summary, true);
 
             int[] gNames = {R.string.chk_g_setup, R.string.chk_g_sweep, R.string.chk_g_system, R.string.chk_g_security};
             for (int g = 0; g < gNames.length; g++) {
@@ -1058,12 +1061,12 @@ final class ToolsTab {
                     "### Device Check\n```\n" + report() + "\n```\n\n### Notes\n- Games tested:\n- What you see:\n"));
             }));
             slot.addView(act);
-            again.setVisibility(View.VISIBLE);
+            Motion.morphVisibility(again, true);
         }
 
         private String report() {
             StringBuilder b = new StringBuilder();
-            b.append("Hyper120 ").append(FpsApplier.appVersion(a)).append(" (" + (Plus.STORE ? "Play" : "GitHub") + ") Device Check\n");
+            b.append("ZX Hyper ").append(FpsApplier.appVersion(a)).append(" (" + (Plus.STORE ? "Play" : "GitHub") + ") Device Check\n");
             b.append(DeviceInfo.marketName(a)).append(" (").append(DeviceInfo.codename()).append(")\n");
             b.append(DeviceInfo.romName()).append(" ").append(DeviceInfo.buildString()).append(" · ").append(DeviceInfo.regionLabel()).append("\n");
             b.append("Android ").append(android.os.Build.VERSION.RELEASE).append(" (API ").append(android.os.Build.VERSION.SDK_INT)
@@ -1150,7 +1153,7 @@ final class ToolsTab {
             number = String.valueOf(Math.round(shown));
             count = android.animation.ValueAnimator.ofFloat(shown, score);
             count.setDuration(1100);
-            count.setInterpolator(Motion.EASE_OUT);
+            count.setInterpolator(Motion.M3_EMPHASIZED_DECEL);
             count.addUpdateListener(x -> {
                 shown = (Float) x.getAnimatedValue();
                 number = String.valueOf(Math.round(shown));

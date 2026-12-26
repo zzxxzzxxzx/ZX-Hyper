@@ -165,14 +165,25 @@ final class Subpages {
             float w = width();
             ScrollView sv = h.page;
             if (!ValueAnimator.areAnimatorsEnabled()) {
-                if (under != null) hide(under, -w * 0.25f);
+                if (under != null) hide(under, -w * 0.14f);
                 return;
             }
-            sv.setTranslationX(w);
-            sv.animate().translationX(0).setDuration(460).setInterpolator(Motion.SPRING_SOFT)
+            // Material 3 Shared-Axis X + subtle depth scale
+            sv.setTranslationX(w * 0.24f);
+            sv.setScaleX(0.96f);
+            sv.setScaleY(0.96f);
+            sv.setAlpha(0f);
+            sv.animate().translationX(0f).scaleX(1f).scaleY(1f).alpha(1f)
+                .setStartDelay(0).setDuration(Motion.DUR_MEDIUM_4)
+                .setInterpolator(Motion.M3_EMPHASIZED_DECEL)
                 .setUpdateListener(an -> Glass.Light.I.poke()).start();
+            if (sv.getChildCount() > 0 && sv.getChildAt(0) instanceof ViewGroup) {
+                Motion.stagger((ViewGroup) sv.getChildAt(0), 6);
+            }
             if (under != null) {
-                under.animate().translationX(-w * 0.25f).alpha(0.6f).setStartDelay(0).setDuration(420).setInterpolator(Motion.EASE_OUT)
+                under.animate().translationX(-w * 0.14f).scaleX(0.95f).scaleY(0.95f).alpha(0.65f)
+                    .setStartDelay(0).setDuration(Motion.DUR_MEDIUM_3)
+                    .setInterpolator(Motion.M3_EMPHASIZED)
                     .withEndAction(() -> { if (stack.contains(h)) under.setVisibility(View.INVISIBLE); }).start();
             }
         }
@@ -180,7 +191,9 @@ final class Subpages {
         private static void hide(View under, float shift) {
             under.animate().cancel();
             under.setTranslationX(shift);
-            under.setAlpha(0.6f);
+            under.setScaleX(0.95f);
+            under.setScaleY(0.95f);
+            under.setAlpha(0.65f);
             under.setVisibility(View.INVISIBLE);
         }
 
@@ -214,8 +227,9 @@ final class Subpages {
             sv.setClipToOutline(true);
             sv.setPivotX(0);
             sv.setPivotY(0);
-            zoom(h, from, 0f, 1f, 420, Motion.EASE_OUT, () -> endZoom(h));
-            under.animate().alpha(0.6f).translationX(0).setStartDelay(0).setDuration(420).setInterpolator(Motion.EASE_OUT)
+            zoom(h, from, 0f, 1f, 420, Motion.M3_EMPHASIZED, () -> endZoom(h));
+            under.animate().alpha(0.72f).scaleX(0.95f).scaleY(0.95f).translationX(0f)
+                .setStartDelay(0).setDuration(420).setInterpolator(Motion.M3_EMPHASIZED)
                 .withEndAction(() -> { if (stack.contains(h)) under.setVisibility(View.INVISIBLE); }).start();
         }
 
@@ -281,7 +295,7 @@ final class Subpages {
             sv.setClipToOutline(true);
             sv.setPivotX(0);
             sv.setPivotY(0);
-            zoom(h, to, start, 0f, 320, Motion.EASE_IN_OUT, () -> container.removeView(sv));
+            zoom(h, to, start, 0f, Motion.DUR_MEDIUM_2, Motion.M3_EMPHASIZED, () -> container.removeView(sv));
         }
 
         void pop(Handle h) {
@@ -305,10 +319,13 @@ final class Subpages {
             if (top && under != null) {   // it was the top one: reveal what's under it
                 under.setVisibility(View.VISIBLE);
                 if (animate) {
-                    under.animate().translationX(0).alpha(1f).setStartDelay(0).setDuration(380).setInterpolator(Motion.EASE_OUT).start();
+                    under.animate().translationX(0f).scaleX(1f).scaleY(1f).alpha(1f)
+                        .setStartDelay(0).setDuration(360).setInterpolator(Motion.M3_EMPHASIZED_DECEL).start();
                 } else {
                     under.animate().cancel();
-                    under.setTranslationX(0);
+                    under.setTranslationX(0f);
+                    under.setScaleX(1f);
+                    under.setScaleY(1f);
                     under.setAlpha(1f);
                 }
             }
@@ -319,7 +336,8 @@ final class Subpages {
                 shrinkInto(h, to);
             } else if (animate) {
                 if (h.zoom != null) endZoom(h);
-                sv.animate().translationX(container.getWidth()).setDuration(320).setInterpolator(Motion.EASE_IN_OUT)
+                sv.animate().translationX(container.getWidth() * 0.24f).scaleX(0.96f).scaleY(0.96f).alpha(0f)
+                    .setDuration(240).setInterpolator(Motion.M3_EMPHASIZED_ACCEL)
                     .setUpdateListener(an -> Glass.Light.I.poke())
                     .withEndAction(() -> container.removeView(sv)).start();
             } else {
@@ -341,7 +359,14 @@ final class Subpages {
         void clear() {
             pendingPop = null;
             for (int i = stack.size() - 1; i >= 0; i--) finishPop(stack.get(i), false);
-            if (base != null) { base.animate().cancel(); base.setTranslationX(0); base.setAlpha(1f); base.setVisibility(View.VISIBLE); }
+            if (base != null) {
+                base.animate().cancel();
+                base.setTranslationX(0f);
+                base.setScaleX(1f);
+                base.setScaleY(1f);
+                base.setAlpha(1f);
+                base.setVisibility(View.VISIBLE);
+            }
         }
     }
 }

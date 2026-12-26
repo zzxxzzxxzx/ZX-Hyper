@@ -34,7 +34,7 @@ public class Auto120Service extends Service {
             c.startForegroundService(new Intent(c, Auto120Service.class));
             return true;
         } catch (RuntimeException e) {   // ForegroundServiceStartNotAllowedException, SecurityException
-            Log.w("Hyper120", "service start refused: " + e);
+            Log.w("ZXHyper", "service start refused: " + e);
             FpsApplier.setServiceBlocked(c, true);
             return false;
         }
@@ -60,7 +60,7 @@ public class Auto120Service extends Service {
         try {
             startForeground(NOTIF_ID, buildNotification());
         } catch (RuntimeException e) {
-            Log.w("Hyper120", "foreground refused: " + e);
+            Log.w("ZXHyper", "foreground refused: " + e);
             refused = true;
             FpsApplier.setServiceBlocked(this, true);
             stopSelf();

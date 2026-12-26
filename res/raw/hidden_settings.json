@@ -4,9 +4,9 @@
   "key": "appinfo",
   "goal": "smooth",
   "title": {
-   "en": "Hyper120 app info",
-   "es": "Info de Hyper120",
-   "in": "Info aplikasi Hyper120"
+   "en": "ZX Hyper app info",
+   "es": "Info de ZX Hyper",
+   "in": "Info aplikasi ZX Hyper"
   },
   "desc": {
    "en": "Autostart and Battery saver → No restrictions",
@@ -54,9 +54,9 @@
    "in": "Pengelola mulai otomatis"
   },
   "desc": {
-   "en": "Turn Autostart on for Hyper120 and background apps",
-   "es": "Activa el inicio automático de Hyper120",
-   "in": "Aktifkan mulai otomatis Hyper120"
+   "en": "Turn Autostart on for ZX Hyper and background apps",
+   "es": "Activa el inicio automático de ZX Hyper",
+   "in": "Aktifkan mulai otomatis ZX Hyper"
   },
   "targets": [
    {
@@ -839,9 +839,9 @@
   "key": "perms",
   "goal": "privacy",
   "title": {
-   "en": "Hyper120 other permissions",
-   "es": "Otros permisos de Hyper120",
-   "in": "Izin lain Hyper120"
+   "en": "ZX Hyper other permissions",
+   "es": "Otros permisos de ZX Hyper",
+   "in": "Izin lain ZX Hyper"
   },
   "desc": {
    "en": "Home screen shortcuts, pop-ups in background",

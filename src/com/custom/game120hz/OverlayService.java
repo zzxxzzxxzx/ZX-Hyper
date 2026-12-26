@@ -155,7 +155,7 @@ public class OverlayService extends Service {
         } catch (Exception background) {
             // A plain start (sync's fallback) may run without it: Auto120Service keeps the process up.
             // After startForegroundService, though, the app would be killed ~5 s later: onStartCommand gives up.
-            Log.w("Hyper120", "overlay foreground refused: " + background);
+            Log.w("ZXHyper", "overlay foreground refused: " + background);
             refused = true;
         }
     }
@@ -315,7 +315,7 @@ public class OverlayService extends Service {
         Plus.onSample(this, s);
         if (autoGames && !s.pkg.isEmpty()) {   // only over ticked games
             boolean show = selected.contains(s.pkg);
-            root.setVisibility(show ? View.VISIBLE : View.GONE);
+            Motion.morphVisibility(root, show);
             if (!show) return;
         }
         int fps = Math.round(s.fps);
@@ -336,9 +336,9 @@ public class OverlayService extends Service {
                 if (s.battery != null) parts.add(String.format(Locale.US, "%.1f°C", s.battery.tempC));
             }
             if (parts.isEmpty()) {
-                extra.setVisibility(View.GONE);
+                Motion.expand(extra, false);
             } else {
-                extra.setVisibility(View.VISIBLE);
+                Motion.expand(extra, true);
                 String sep = skin.horizontal ? "  ·  " : null;
                 if (sep != null) {
                     extra.setText(android.text.TextUtils.join(sep, parts));
@@ -396,7 +396,7 @@ public class OverlayService extends Service {
         if (snapAnim != null) snapAnim.cancel();
         snapAnim = ValueAnimator.ofInt(lp.x, target);
         snapAnim.setDuration(420);
-        snapAnim.setInterpolator(Motion.SPRING_SOFT);
+        snapAnim.setInterpolator(Motion.SPRING_EXPRESSIVE_DEFAULT);
         snapAnim.addUpdateListener(a -> { lp.x = (Integer) a.getAnimatedValue(); applyLayout(); });
         snapAnim.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(android.animation.Animator a) { savePosition(); }
@@ -417,7 +417,8 @@ public class OverlayService extends Service {
                     if (snapAnim != null) snapAnim.cancel();
                     sx = e.getRawX(); sy = e.getRawY(); ox = lp.x; oy = lp.y;
                     dragging = false;
-                    v.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100).start();
+                    v.animate().scaleX(0.94f).scaleY(0.94f).setDuration(Motion.DUR_SHORT_2)
+                        .setInterpolator(Motion.M3_STANDARD_DECEL).start();
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     float dx = e.getRawX() - sx, dy = e.getRawY() - sy;
@@ -430,7 +431,8 @@ public class OverlayService extends Service {
                     return true;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(320).setInterpolator(Motion.SPRING_BOUNCY).start();
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(Motion.DUR_MEDIUM_2)
+                        .setInterpolator(Motion.SPRING_EXPRESSIVE_FAST).start();
                     if (dragging && snap) snapToEdge();
                     else savePosition();
                     return true;

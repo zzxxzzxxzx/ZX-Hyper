@@ -22,7 +22,7 @@
     <string name="filter_games">Game</string>
     <string name="loading_apps">Memuat aplikasi terpasang…</string>
     <string name="no_match">Tidak ada aplikasi yang cocok</string>
-    <string name="tip_keep_running">Tips: di Info aplikasi, nyalakan Mulai otomatis dan atur Penghemat baterai ke Tanpa batasan agar HyperOS tidak menutup Hyper120.</string>
+    <string name="tip_keep_running">Tips: di Info aplikasi, nyalakan Mulai otomatis dan atur Penghemat baterai ke Tanpa batasan agar HyperOS tidak menutup ZX Hyper.</string>
     <string name="last_sent">Terakhir dikirim %1$dHz ke %2$d aplikasi pukul %3$s</string>
     <string name="pk_not_found_long">PowerKeeper tidak ditemukan. ROM ini mungkin tidak mendukung override.</string>
     <string name="btn_sent">%1$dHz dikirim ke %2$d aplikasi</string>
@@ -30,9 +30,9 @@
     <string name="btn_apply">Terapkan %dHz sekarang</string>
 
     <!-- Peringatan -->
-    <string name="health_battery_title">Penghemat baterai bisa menghentikan Hyper120</string>
-    <string name="health_battery_body">HyperOS bisa menutup Hyper120 di latar belakang, lalu game kembali ke 60. Hapus batasan baterai agar tetap berjalan.</string>
-    <string name="health_killed_title">Hyper120 dihentikan di latar belakang</string>
+    <string name="health_battery_title">Penghemat baterai bisa menghentikan ZX Hyper</string>
+    <string name="health_battery_body">HyperOS bisa menutup ZX Hyper di latar belakang, lalu game kembali ke 60. Hapus batasan baterai agar tetap berjalan.</string>
+    <string name="health_killed_title">ZX Hyper dihentikan di latar belakang</string>
     <string name="health_killed_body">HyperOS menutupnya saat kamu tidak membuka aplikasi. Izinkan Mulai otomatis dan hapus batasan baterai agar tetap berjalan. Sekarang sudah berjalan lagi.</string>
     <string name="health_fix_battery">Hapus batasan</string>
     <string name="health_autostart">Mulai otomatis</string>
@@ -57,7 +57,7 @@
     <string name="about_update">Cek pembaruan</string>
     <string name="about_update_sub">Versi kamu v%s</string>
     <string name="about_coffee">Traktir saya kopi</string>
-    <string name="about_coffee_sub">Hyper120 gratis. Donasi membantu pembaruan terus berjalan.</string>
+    <string name="about_coffee_sub">ZX Hyper gratis. Donasi membantu pembaruan terus berjalan.</string>
     <string name="about_footer">Dibuat oleh Rohan Reyes · Open source</string>
     <string name="upd_checking">Memeriksa rilis GitHub…</string>
     <string name="upd_available">v%s tersedia. Ketuk untuk mengunduh.</string>
@@ -87,8 +87,8 @@
     <string name="copied">Disalin</string>
 
     <!-- Layanan + tile -->
-    <string name="notif_channel">Hyper120 latar belakang</string>
-    <string name="notif_title">Hyper120 aktif (%dHz)</string>
+    <string name="notif_channel">ZX Hyper latar belakang</string>
+    <string name="notif_title">ZX Hyper aktif (%dHz)</string>
     <string name="notif_text">Menjaga game kamu di %dHz</string>
     <string name="tile_sub">%1$dHz · %2$d aplikasi</string>
     <string name="tile_off">Mati</string>
@@ -106,9 +106,9 @@
     <string name="widget_status_off">Mati</string>
     <string name="widget_turn_on">Nyalakan</string>
     <string name="widget_turn_off">Matikan</string>
-    <string name="widget_pin_manual">Tekan lama layar utama, ketuk Widget, lalu cari Hyper120.</string>
+    <string name="widget_pin_manual">Tekan lama layar utama, ketuk Widget, lalu cari ZX Hyper.</string>
     <string name="widget_perm_title">Izinkan “Pintasan layar utama”</string>
-    <string name="widget_perm_body">HyperOS memblokir penambahan widget sampai Hyper120 punya izin ini. Ketuk Buka izin, cari Pintasan layar utama lalu pilih Izinkan, kemudian kembali dan ketuk Tambah widget lagi.</string>
+    <string name="widget_perm_body">HyperOS memblokir penambahan widget sampai ZX Hyper punya izin ini. Ketuk Buka izin, cari Pintasan layar utama lalu pilih Izinkan, kemudian kembali dan ketuk Tambah widget lagi.</string>
     <string name="widget_perm_open">Buka izin</string>
     <string name="widget_perm_manual">Tambahkan dari layar utama saja</string>
 
@@ -146,7 +146,7 @@
     <string name="ob2_cap120">Bisa 120</string>
     <string name="ob2_cap90">Maks 90</string>
     <string name="ob2_cap60">Terkunci 60</string>
-    <string name="ob3_sub">Agar HyperOS tidak menghentikan Hyper120.</string>
+    <string name="ob3_sub">Agar HyperOS tidak menghentikan ZX Hyper.</string>
     <string name="ob3_s_refresh">Pilih kecepatan refresh tertinggi di Setelan layar</string>
     <string name="ob3_s_battery">Penghemat baterai: Tanpa batasan</string>
     <string name="ob3_s_autostart">Izinkan Mulai otomatis</string>
@@ -171,11 +171,11 @@
     <string name="check_report">Lapor di GitHub</string>
     <string name="check_faq">Baca FAQ</string>
     <string name="check_verified">Tes layar berhasil</string>
-    <string name="check_measured">Tes Hyper120: %.1f FPS</string>
+    <string name="check_measured">Tes ZX Hyper: %.1f FPS</string>
     <string name="limit_note_short">*Game berjalan di rate yang didukungnya. Tanda menunjukkan batas tiap game (60 MAX tetap 60).</string>
     <string name="upd_title">Pembaruan tersedia</string>
-    <string name="upd_versions">Hyper120 v%1$s sudah siap. Kamu memakai v%2$s.</string>
-    <string name="upd_banner_title">Hyper120 v%s tersedia</string>
+    <string name="upd_versions">ZX Hyper v%1$s sudah siap. Kamu memakai v%2$s.</string>
+    <string name="upd_banner_title">ZX Hyper v%s tersedia</string>
     <string name="upd_kept">Game dan pengaturanmu tetap tersimpan.</string>
     <string name="upd_now">Perbarui sekarang</string>
     <string name="upd_later">Nanti</string>
@@ -185,9 +185,9 @@
     <string name="apps_load_failed">Aplikasi terpasang gagal dimuat.</string>
     <string name="check_result_modes">Refresh rate yang diminta: %1$d Hz\nMode layar teramati: %2$d Hz</string>
     <string name="check_game_help">Periksa game ini</string>
-    <string name="check_result_scope">Diukur di layar Hyper120. Periksa FPS saat bermain secara terpisah.</string>
+    <string name="check_result_scope">Diukur di layar ZX Hyper. Periksa FPS saat bermain secara terpisah.</string>
     <string name="game_settings_label">Setelan untuk %1$s</string>
-    <string name="check_measurement_missing">FPS tes Hyper120 tidak tersedia</string>
+    <string name="check_measurement_missing">FPS tes ZX Hyper tidak tersedia</string>
     <string name="check_browse_apps">Lihat aplikasi terpasang</string>
     <string name="game_check_selected">Dipilih • Permintaan yang diatur: %d Hz</string>
     <string name="game_check_unselected">Tidak dipilih • Tidak ada permintaan baru</string>
@@ -195,19 +195,19 @@
     <string name="game_check_last_request">Permintaan terakhir: %1$d Hz (%2$d detik lalu)</string>
     <string name="game_check_select_guide">Centang aplikasi di daftar untuk menyertakannya saat mengetuk Terapkan.</string>
     <string name="game_check_apply_guide">Ketuk Terapkan untuk mengirim permintaan, lalu buka pemeriksaan ini lagi.</string>
-    <string name="game_check_play_guide">Mainkan satu pertandingan dan lihat penghitung FPS bawaan game jika tersedia. Layar ini menunjukkan permintaan Hyper120.</string>
+    <string name="game_check_play_guide">Mainkan satu pertandingan dan lihat penghitung FPS bawaan game jika tersedia. Layar ini menunjukkan permintaan ZX Hyper.</string>
     <string name="set_usage_title">Penggunaan anonim</string>
     <string name="set_usage_sub">Selalu aktif. Mengirim ID instalasi acak dan versi aplikasi maksimal tiap 12 jam untuk menghitung pengguna aktif.</string>
     <string name="health_unsupported_title">Perangkat tidak didukung</string>
-    <string name="health_unsupported_body">PowerKeeper Xiaomi tidak ditemukan. Hyper120 hanya berfungsi di HP Xiaomi, Redmi, dan POCO dengan MIUI atau HyperOS.</string>
+    <string name="health_unsupported_body">PowerKeeper Xiaomi tidak ditemukan. ZX Hyper hanya berfungsi di HP Xiaomi, Redmi, dan POCO dengan MIUI atau HyperOS.</string>
     <string name="health_saver_title">Penghemat baterai aktif</string>
     <string name="health_saver_body">Penghemat baterai bisa membatasi game ke 60 Hz. Matikan sebelum menguji.</string>
     <string name="health_open_battery">Setelan baterai</string>
     <string name="health_below_max_title">Layar diatur ke %1$d Hz (panel mendukung %2$d Hz)</string>
     <string name="health_below_max_body">Ubah Setelan → Tampilan → Kecepatan refresh ke opsi tertinggi.</string>
-    <string name="report_blocked_unsupported">Hyper120 memerlukan PowerKeeper Xiaomi. Laporan dinonaktifkan di perangkat yang tidak didukung.</string>
-    <string name="report_warn_unselected">Aplikasi ini belum dipilih di Hyper120. Centang dan ketuk Terapkan sebelum melapor.</string>
-    <string name="game_check_capped60_guide">Game ini membatasi diri di 60 FPS pada Android, jadi Hyper120 tidak bisa menaikkannya.</string>
+    <string name="report_blocked_unsupported">ZX Hyper memerlukan PowerKeeper Xiaomi. Laporan dinonaktifkan di perangkat yang tidak didukung.</string>
+    <string name="report_warn_unselected">Aplikasi ini belum dipilih di ZX Hyper. Centang dan ketuk Terapkan sebelum melapor.</string>
+    <string name="game_check_capped60_guide">Game ini membatasi diri di 60 FPS pada Android, jadi ZX Hyper tidak bisa menaikkannya.</string>
     <string name="preflight_battery_saver">Penghemat baterai AKTIF — matikan agar tidak membatasi ke 60 Hz.</string>
     <string name="preflight_refresh_unknown">Setelan refresh rate HP tidak terbaca — pastikan Tampilan → Kecepatan refresh di opsi tertinggi.</string>
     <string name="preflight_refresh_low">Setelan refresh rate HP %1$d Hz (panel mendukung %2$d Hz).</string>
@@ -215,14 +215,14 @@
     <string name="ob3_continue_test">Lanjut dan uji</string>
     <string name="ob3_panel_limit">Android melaporkan layar di bawah 90 Hz. Lanjutkan untuk melihat refresh rate yang tersedia.</string>
     <string name="ob3_low_setting">Ponsel melaporkan refresh rate rendah. Pilih angka lebih tinggi di Tampilan atau lanjutkan pengujian.</string>
-    <string name="ob4_title">Dukung Hyper120</string>
+    <string name="ob4_title">Dukung ZX Hyper</string>
     <string name="ob4_body">Aplikasi ini gratis, open-source, dan tanpa iklan.</string>
-    <string name="ob4_hs_note">Saya mengembangkan Hyper120 di waktu luang dan saya masih SMA. Jika aplikasi ini membantu game kamu lebih lancar, setiap donasi sangat berarti untuk terus mengembangkannya.</string>
-    <string name="ob4_free_note">Tidak perlu membayar — ketuk Mulai untuk memakai Hyper120 secara gratis.</string>
+    <string name="ob4_hs_note">Saya mengembangkan ZX Hyper di waktu luang dan saya masih SMA. Jika aplikasi ini membantu game kamu lebih lancar, setiap donasi sangat berarti untuk terus mengembangkannya.</string>
+    <string name="ob4_free_note">Tidak perlu membayar — ketuk Mulai untuk memakai ZX Hyper secara gratis.</string>
     <string name="ob4_wait">Mulai (%ds)</string>
     <string name="coffee_chip_1usd">$1 pun sangat berarti</string>
-    <string name="coffee_prompt_title">Bantu Hyper120 tetap jalan?</string>
-    <string name="coffee_prompt_body">Saya membuat Hyper120 di waktu luang dan saya masih SMA. Gratis tanpa iklan — bahkan kopi $1 membantu saya terus memperbaiki bug dan merilis pembaruan.</string>
+    <string name="coffee_prompt_title">Bantu ZX Hyper tetap jalan?</string>
+    <string name="coffee_prompt_body">Saya membuat ZX Hyper di waktu luang dan saya masih SMA. Gratis tanpa iklan — bahkan kopi $1 membantu saya terus memperbaiki bug dan merilis pembaruan.</string>
     <string name="coffee_cta_1usd">Traktir kopi ($1+)</string>
     <string name="coffee_dont_ask">Jangan tanya</string>
     <string name="set_smart_apps_title">Tambah aplikasi otomatis</string>
@@ -264,7 +264,7 @@
     <string name="about_section_help">Bantuan &amp; penyiapan</string>
     <string name="about_whats_new">Yang baru</string>
     <string name="about_ping_body">Paling sering tiap 12 jam setelah penyiapan, aplikasi memanggil hyper120.aten-systems.site/api/ping dengan ID instalasi acak dan versi aplikasi. Tanpa nama, akun, lokasi atau daftar aplikasi. Hanya menghitung pengguna aktif.</string>
-    <string name="plus_honest">Override 120Hz inti tetap gratis selamanya. Hyper120 membuka batas 60Hz HyperOS dan tidak bisa melewati batas FPS internal game.</string>
+    <string name="plus_honest">Override 120Hz inti tetap gratis selamanya. ZX Hyper membuka batas 60Hz HyperOS dan tidak bisa melewati batas FPS internal game.</string>
     <string name="log_empty">Belum ada. Aksi seperti Terapkan dan pilihan muncul di sini.</string>
     <string name="cl_50_title">5.0 · Toolkit HyperOS lengkap</string>
     <string name="cl_50_1">Tata letak empat tab dengan bilah Liquid Glass melayang dan animasi pegas 120 Hz</string>
@@ -278,7 +278,7 @@
     <string name="health_open_turbo">Buka Game Turbo</string>
     <string name="health_got_it">Mengerti</string>
     <string name="health_refused_title">Ponsel memblokir permintaan 120Hz</string>
-    <string name="health_refused_body">Periksa ini lalu ketuk Terapkan lagi: ubah game ke Performa di Game Turbo, aktifkan Mulai otomatis untuk Hyper120, dan atur Penghemat baterainya ke \"Tanpa batasan\" (Hapus batasan).</string>
+    <string name="health_refused_body">Periksa ini lalu ketuk Terapkan lagi: ubah game ke Performa di Game Turbo, aktifkan Mulai otomatis untuk ZX Hyper, dan atur Penghemat baterainya ke \"Tanpa batasan\" (Hapus batasan).</string>
     <string name="dev_sec_rom">ROM &amp; identitas</string>
     <string name="dev_sec_display">Layar &amp; refresh rate</string>
     <string name="dev_sec_stack">Komponen game HyperOS</string>
@@ -334,12 +334,12 @@
     <string name="adb_open_shizuku">Buka Shizuku</string>
     <string name="adb_get_shizuku">Dapatkan Shizuku</string>
     <string name="adb_setup_title">Hubungkan Shizuku</string>
-    <string name="adb_setup_body">Shizuku memberi Hyper120 akses yang sama seperti \"adb shell\" tanpa root. Perlu dijalankan lagi setelah setiap reboot.</string>
+    <string name="adb_setup_body">Shizuku memberi ZX Hyper akses yang sama seperti \"adb shell\" tanpa root. Perlu dijalankan lagi setelah setiap reboot.</string>
     <string name="adb_step1">Pasang Shizuku (Google Play atau GitHub).</string>
     <string name="adb_step2">Pengaturan → Tentang ponsel → ketuk versi OS 7 kali untuk membuka Opsi pengembang.</string>
     <string name="adb_step3">Di Opsi pengembang nyalakan Debug nirkabel (tetap di Wi-Fi).</string>
     <string name="adb_step4">Di Shizuku ketuk Pairing, masukkan kode dari Debug nirkabel, lalu ketuk Start.</string>
-    <string name="adb_step5">Kembali ke Hyper120 dan ketuk Izinkan.</string>
+    <string name="adb_step5">Kembali ke ZX Hyper dan ketuk Izinkan.</string>
     <string name="adb_pc_cmd">Dengan PC, jalankan:</string>
     <string name="adb_open_dev">Buka Opsi pengembang</string>
     <string name="adb_full_guide">Panduan lengkap Shizuku</string>
@@ -373,7 +373,7 @@
     <string name="debloat_confirm_uninstall">Hapus %s untuk pengguna kamu?</string>
     <string name="debloat_reversible">Bisa dibatalkan: Pulihkan mengembalikannya beserta datanya.</string>
     <string name="debloat_danger_title">Paket sistem dilindungi</string>
-    <string name="debloat_danger_body">%1$s adalah bagian dari HyperOS. %2$s.\n\nJika ponsel bermasalah setelah ini, pulihkan dari tab Dihapus atau dengan: adb shell pm enable &lt;paket&gt;. Hyper120 hanya menonaktifkan, tidak pernah menghapus.</string>
+    <string name="debloat_danger_body">%1$s adalah bagian dari HyperOS. %2$s.\n\nJika ponsel bermasalah setelah ini, pulihkan dari tab Dihapus atau dengan: adb shell pm enable &lt;paket&gt;. ZX Hyper hanya menonaktifkan, tidak pernah menghapus.</string>
     <string name="debloat_danger_ack">Saya paham apa yang rusak</string>
     <string name="debloat_disable_anyway">Tetap nonaktifkan</string>
     <string name="debloat_keep">Biarkan</string>
@@ -454,7 +454,7 @@
     <string name="chk_passed">%1$d dari %2$d cek lolos</string>
     <string name="chk_healthy_n">%d sehat</string>
     <string name="chk_attention_n">%d perlu perhatian</string>
-    <string name="chk_g_setup">Penyiapan Hyper120</string>
+    <string name="chk_g_setup">Penyiapan ZX Hyper</string>
     <string name="chk_g_sweep">Sapuan override</string>
     <string name="chk_g_system">Sistem</string>
     <string name="chk_g_security">Keamanan</string>
@@ -472,14 +472,14 @@
     <string name="automation_switch">Kontrol Tasker / MacroDroid</string>
     <string name="automation_sub">Izinkan aplikasi lain mengatur rate, override latar dan overlay</string>
     <string name="auto_title">Profil game</string>
-    <string name="auto_sub">Saat game dibuka, Hyper120 mengirim ulang rate, dan mengganti overlay. Semua kembali saat keluar.</string>
+    <string name="auto_sub">Saat game dibuka, ZX Hyper mengirim ulang rate, dan mengganti overlay. Semua kembali saat keluar.</string>
     <string name="auto_switch">Profil game otomatis</string>
     <string name="auto_switch_sub">Game dengan pengaturan sendiri: %d</string>
     <string name="auto_access">Deteksi game</string>
     <string name="auto_access_on">Akses penggunaan diizinkan</string>
     <string name="auto_access_shizuku">Lewat Shizuku</string>
     <string name="auto_access_off">Izinkan akses penggunaan atau hubungkan Shizuku</string>
-    <string name="auto_disclosure">Hyper120 perlu Akses penggunaan untuk melihat aplikasi yang terbuka, agar tahu kapan game mulai dan selesai.\n\nHanya nama aplikasi di depan yang dilihat. Tidak ada yang dikirim. Yang disimpan tetap di ponsel ini.</string>
+    <string name="auto_disclosure">ZX Hyper perlu Akses penggunaan untuk melihat aplikasi yang terbuka, agar tahu kapan game mulai dan selesai.\n\nHanya nama aplikasi di depan yang dilihat. Tidak ada yang dikirim. Yang disimpan tetap di ponsel ini.</string>
     <string name="auto_disclosure_ok">Buka pengaturan</string>
     <string name="auto_needs_bg">Nyalakan override latar di Beranda; fitur ini berjalan bersamanya.</string>
     <string name="auto_how">Atur tiap game di halamannya: Game &amp; aplikasi → ikon pengatur di samping game.</string>

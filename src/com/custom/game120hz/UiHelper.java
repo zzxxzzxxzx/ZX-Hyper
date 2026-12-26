@@ -23,10 +23,10 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
-/** Hyper120 design system: colour tokens, type scale and small view builders. */
+/** ZX Hyper design system: colour tokens, type scale and small view builders. */
 public final class UiHelper {
     public static final String BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/rohan_reyes";
-    public static final String GITHUB_REPO_URL = "https://github.com/Rohan-Reyes/Hyper120";
+    public static final String GITHUB_REPO_URL = "https://github.com/zzxxzzxxzx/ZX-Hyper";
 
     // Colour tokens
     public static int COL_BG = Color.parseColor("#0A0D14");
@@ -204,6 +204,7 @@ public final class UiHelper {
         f.setLayoutParams(new LinearLayout.LayoutParams(dp(act, 44), dp(act, 44)));
         f.setOnClickListener(l);
         f.setClickable(true);
+        Motion.pressable(f, 0.90f);
         return f;
     }
 
@@ -287,6 +288,7 @@ public final class UiHelper {
         if (l != null) {
             row.setBackground(ripple(act, null, 14));
             row.setOnClickListener(l);
+            Motion.pressable(row, 0.985f);
         }
         return row;
     }
@@ -310,12 +312,17 @@ public final class UiHelper {
         View answer = formatAnswer(act, item.answer);
         answer.setVisibility(View.GONE);
         q.addView(answer);
+        q.setBackground(ripple(act, null, 12));
         q.setOnClickListener(v -> {
             boolean show = answer.getVisibility() != View.VISIBLE;
-            answer.setVisibility(show ? View.VISIBLE : View.GONE);
+            Motion.expand(answer, show);
+            plus.animate().rotation(show ? 180f : 0f).setDuration(Motion.DUR_MEDIUM_2)
+                .setInterpolator(Motion.SPRING_EXPRESSIVE_FAST).start();
             plus.setText(show ? "\u2212" : "+");
-            qt.setTextColor(show ? UiHelper.COL_PRIMARY : UiHelper.COL_TEXT);
+            Motion.animateTextColor(qt, qt.getCurrentTextColor(), show ? UiHelper.COL_PRIMARY : UiHelper.COL_TEXT);
+            Motion.tick(q);
         });
+        Motion.pressable(q, 0.985f);
         return q;
     }
 
@@ -378,7 +385,15 @@ public final class UiHelper {
     }
 
     public static Switch styledSwitch(Activity act) {
-        Switch sw = new Switch(act);
+        Switch sw = new Switch(act) {
+            @Override public void setChecked(boolean checked) {
+                boolean changed = isChecked() != checked;
+                super.setChecked(checked);
+                if (changed && isAttachedToWindow() && isShown() && Motion.enabled()) {
+                    Motion.popBadge(this);
+                }
+            }
+        };
         int[][] states = {{android.R.attr.state_checked}, {}};
         sw.setThumbTintList(new ColorStateList(states, new int[]{COL_PRIMARY, Color.parseColor("#9AA5B8")}));
         sw.setTrackTintList(new ColorStateList(states, new int[]{alpha(COL_PRIMARY, 0.45f), alpha(COL_TEXT, LIGHT ? 0.18f : 0.22f)}));
@@ -459,6 +474,7 @@ public final class UiHelper {
 
     public static void setChip(Activity act, TextView c, String label, int color) {
         if (LIGHT) color = Theme.mix(color, 0xFF000000, 0.32f);
+        boolean changed = !label.contentEquals(c.getText()) || c.getCurrentTextColor() != color;
         c.setText(label);
         c.setTextColor(color);
         GradientDrawable dot = new GradientDrawable();
@@ -467,6 +483,7 @@ public final class UiHelper {
         dot.setSize(dp(act, 7), dp(act, 7));
         c.setCompoundDrawablesWithIntrinsicBounds(dot, null, null, null);
         c.setBackground(pillBg(act, alpha(color, 0.12f), alpha(color, 0.28f), 99));
+        if (changed && c.isAttachedToWindow()) Motion.popBadge(c);
     }
 
     // ---------- Insets ----------
@@ -561,7 +578,7 @@ public final class UiHelper {
             act.startActivity(i);
             return true;
         } catch (RuntimeException e) {   // ActivityNotFoundException, SecurityException
-            android.util.Log.w("Hyper120", "settings screen refused: " + e);
+            android.util.Log.w("ZXHyper", "settings screen refused: " + e);
             return false;
         }
     }
@@ -587,7 +604,9 @@ public final class UiHelper {
             w.setAttributes(lp);
             w.getDecorView().setPadding(dp(act, 10), 0, dp(act, 10), 0);
             w.setDimAmount(0.6f);
+            w.setWindowAnimations(R.style.ZXHyper_SheetAnim);
         }
+        sv.post(() -> Motion.sheetEnter(sv));
         return d;
     }
 

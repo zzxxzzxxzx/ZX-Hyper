@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Check override, as an in-tab subpage. Points the override at Hyper120 itself, asks for that
+ * Check override, as an in-tab subpage. Points the override at ZX Hyper itself, asks for that
  * display mode on this window and times every frame (median of the last 2 s): the gauge shows
  * whether the phone really switched. Leaving the page restores the window and the real selection.
  */
@@ -137,6 +137,7 @@ final class CheckPage implements Choreographer.FrameCallback {
         row.addView(copy, l1);
         row.addView(rep, l2);
         root.addView(row);
+        Motion.stagger(root, 6);
         return root;
     }
 
@@ -264,7 +265,7 @@ final class CheckPage implements Choreographer.FrameCallback {
     }
 
     private String report() {
-        return "Hyper120 Diagnostic Report\n" + FpsApplier.deviceReport(a) + "\n"
+        return "ZX Hyper Diagnostic Report\n" + FpsApplier.deviceReport(a) + "\n"
             + "Tested at: " + testFps + "Hz | "
             + String.format(Locale.US, "Display Mode: %.1f Hz | Measured: %.1f FPS (median of 2 s) | On time: %d%%",
                 displayHz, measuredFps, onTimePct) + "\n" + FpsApplier.backgroundReport(a);

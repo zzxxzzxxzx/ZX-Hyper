@@ -1,0 +1,99 @@
+name: Build ZX Hyper APK
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Cache Robolectric SDK jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: robolectric-sdk-15-8.1.0-v1
+
+      - name: Pre-fetch Robolectric SDK jars
+        run: |
+          for VER in 15-robolectric-13954326-i7 8.1.0-robolectric-4611349-i7; do
+            DIR="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$VER"
+            mkdir -p "$DIR"
+            BASE="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$VER"
+            for EXT in pom pom.sha1 jar jar.sha1; do
+              FILE="android-all-instrumented-$VER.$EXT"
+              if [ ! -f "$DIR/$FILE" ]; then
+                curl -sSL --fail -o "$DIR/$FILE" "$BASE/$FILE"
+              fi
+            done
+          done
+
+      - name: Install Android build-tools 36.0.0
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" > /dev/null
+
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew testGithubDebugUnitTest --console=plain
+
+      - name: Build Debug and Release APKs
+        run: ./gradlew assembleGithubDebug assembleGithubRelease --console=plain
+
+      - name: Align and sign APK
+        env:
+          KEYS: ${{ secrets.SIGNING_KEYS_TGZ_B64 }}
+        run: |
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir -p build
+          RELEASE_APK="$(ls build/gradle/outputs/apk/github/release/*.apk | head -1)"
+          "$BT/zipalign" -f 4 "$RELEASE_APK" build/aligned.apk
+          if [ -n "$KEYS" ]; then
+            mkdir -m 700 "$RUNNER_TEMP/keys"
+            printf %s "$KEYS" | base64 -d | tar xz -C "$RUNNER_TEMP/keys"
+            "$BT/apksigner" sign \
+              --ks "$RUNNER_TEMP/keys/legacy-debug.jks" --ks-pass pass:android --key-pass pass:android \
+              --next-signer --ks "$RUNNER_TEMP/keys/release.jks" --ks-pass "file:$RUNNER_TEMP/keys/release.pass" \
+              --lineage "$RUNNER_TEMP/keys/lineage.bin" \
+              --out build/ZX-Hyper.apk build/aligned.apk
+            echo "Signed with release key (rotation)"
+          else
+            keytool -genkeypair -keystore "$RUNNER_TEMP/debug.jks" \
+              -storepass android -keypass android -alias debug \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ZX Hyper" 2>/dev/null
+            "$BT/apksigner" sign \
+              --ks "$RUNNER_TEMP/debug.jks" --ks-pass pass:android --key-pass pass:android \
+              --out build/ZX-Hyper.apk build/aligned.apk
+            echo "Signed with CI debug key"
+          fi
+          "$BT/apksigner" verify build/ZX-Hyper.apk
+          DEBUG_APK="$(ls build/gradle/outputs/apk/github/debug/*.apk | head -1)"
+          cp "$DEBUG_APK" build/ZX-Hyper-debug.apk
+          ls -lh build/ZX-Hyper.apk build/ZX-Hyper-debug.apk
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZX-Hyper-APK
+          path: |
+            build/ZX-Hyper.apk
+            build/ZX-Hyper-debug.apk
+
+      - name: Clean up signing keys
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys" "$RUNNER_TEMP/debug.jks"

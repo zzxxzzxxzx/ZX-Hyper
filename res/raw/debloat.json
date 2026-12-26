@@ -306,9 +306,9 @@
    "pkg": "com.miui.powerkeeper",
    "name": "PowerKeeper",
    "note": {
-    "en": "Breaks adaptive refresh rate and the Hyper120 override",
-    "es": "Rompe la tasa adaptativa y Hyper120",
-    "in": "Merusak refresh adaptif dan Hyper120"
+    "en": "Breaks adaptive refresh rate and the ZX Hyper override",
+    "es": "Rompe la tasa adaptativa y ZX Hyper",
+    "in": "Merusak refresh adaptif dan ZX Hyper"
    }
   },
   {

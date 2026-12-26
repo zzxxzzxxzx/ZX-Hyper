@@ -1,4 +1,4 @@
-// Hyper120 for GitHub, F-Droid and IzzyOnDroid. tools/build.sh builds and signs a release.
+// ZX Hyper for GitHub, F-Droid and IzzyOnDroid. tools/build.sh builds and signs a release.
 //   ./gradlew assembleGithubRelease
 plugins { id("com.android.application") version "9.1.1" }
 
@@ -60,7 +60,7 @@ android {
     dependenciesInfo { includeInApk = false }   // F-Droid and IzzyOnDroid reject the encrypted blob
 }
 
-base { archivesName.set("Hyper120") }
+base { archivesName.set("ZX-Hyper") }
 
 dependencies {
     testImplementation("junit:junit:4.13.2")

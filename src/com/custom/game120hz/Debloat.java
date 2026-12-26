@@ -67,6 +67,6 @@ final class Debloat {
     static String uninstallCmd(String pkg) { return "pm uninstall -k --user 0 " + pkg; }
     static String restoreCmd(String pkg) { return "cmd package install-existing --user 0 " + pkg + " ; pm enable " + pkg; }
 
-    /** Hyper120 itself, the shell provider and anything the catalog marks protected can't be removed in one tap. */
+    /** ZX Hyper itself, the shell provider and anything the catalog marks protected can't be removed in one tap. */
     static boolean isProtected(Pkg p) { return PROTECTED.equals(p.tier); }
 }

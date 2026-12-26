@@ -23,7 +23,7 @@
     <string name="filter_games">Juegos</string>
     <string name="loading_apps">Cargando apps instaladas…</string>
     <string name="no_match">Ninguna app coincide</string>
-    <string name="tip_keep_running">Consejo: en Información de la app, activa el Inicio automático y pon el Ahorro de batería en Sin restricciones para que HyperOS no cierre Hyper120.</string>
+    <string name="tip_keep_running">Consejo: en Información de la app, activa el Inicio automático y pon el Ahorro de batería en Sin restricciones para que HyperOS no cierre ZX Hyper.</string>
     <string name="last_sent">Último envío: %1$dHz a %2$d apps a las %3$s</string>
     <string name="pk_not_found_long">No se encontró PowerKeeper. Es posible que esta ROM no admita el ajuste.</string>
     <string name="btn_sent">%1$dHz enviados a %2$d apps</string>
@@ -31,9 +31,9 @@
     <string name="btn_apply">Aplicar %dHz ahora</string>
 
     <!-- Avisos -->
-    <string name="health_battery_title">El ahorro de batería puede detener Hyper120</string>
-    <string name="health_battery_body">HyperOS puede cerrar Hyper120 en segundo plano y tus juegos vuelven a 60. Quita los límites de batería para que siga funcionando.</string>
-    <string name="health_killed_title">Hyper120 se detuvo en segundo plano</string>
+    <string name="health_battery_title">El ahorro de batería puede detener ZX Hyper</string>
+    <string name="health_battery_body">HyperOS puede cerrar ZX Hyper en segundo plano y tus juegos vuelven a 60. Quita los límites de batería para que siga funcionando.</string>
+    <string name="health_killed_title">ZX Hyper se detuvo en segundo plano</string>
     <string name="health_killed_body">HyperOS lo cerró mientras no estabas. Permite el Inicio automático y quita los límites de batería para que siga funcionando. Ya está funcionando otra vez.</string>
     <string name="health_fix_battery">Quitar límites</string>
     <string name="health_autostart">Inicio automático</string>
@@ -58,7 +58,7 @@
     <string name="about_update">Buscar actualizaciones</string>
     <string name="about_update_sub">Tienes la v%s</string>
     <string name="about_coffee">Invítame a un café</string>
-    <string name="about_coffee_sub">Hyper120 es gratis. Las propinas mantienen las actualizaciones.</string>
+    <string name="about_coffee_sub">ZX Hyper es gratis. Las propinas mantienen las actualizaciones.</string>
     <string name="about_footer">Hecho por Rohan Reyes · Código abierto</string>
     <string name="upd_checking">Buscando versiones en GitHub…</string>
     <string name="upd_available">La v%s está disponible. Toca para descargar.</string>
@@ -88,8 +88,8 @@
     <string name="copied">Copiado</string>
 
     <!-- Servicio + mosaico -->
-    <string name="notif_channel">Hyper120 en segundo plano</string>
-    <string name="notif_title">Hyper120 activo (%dHz)</string>
+    <string name="notif_channel">ZX Hyper en segundo plano</string>
+    <string name="notif_title">ZX Hyper activo (%dHz)</string>
     <string name="notif_text">Manteniendo tus juegos a %dHz</string>
     <string name="tile_sub">%1$dHz · %2$d apps</string>
     <string name="tile_off">Apagado</string>
@@ -107,9 +107,9 @@
     <string name="widget_status_off">Apagado</string>
     <string name="widget_turn_on">Encender</string>
     <string name="widget_turn_off">Apagar</string>
-    <string name="widget_pin_manual">Mantén pulsada la pantalla de inicio, toca Widgets y busca Hyper120.</string>
+    <string name="widget_pin_manual">Mantén pulsada la pantalla de inicio, toca Widgets y busca ZX Hyper.</string>
     <string name="widget_perm_title">Permite “Accesos directos en la pantalla de inicio”</string>
-    <string name="widget_perm_body">HyperOS no deja añadir widgets hasta que Hyper120 tenga este permiso. Toca Abrir permisos, busca Accesos directos en la pantalla de inicio y ponlo en Permitir. Luego vuelve y toca Añadir widget otra vez.</string>
+    <string name="widget_perm_body">HyperOS no deja añadir widgets hasta que ZX Hyper tenga este permiso. Toca Abrir permisos, busca Accesos directos en la pantalla de inicio y ponlo en Permitir. Luego vuelve y toca Añadir widget otra vez.</string>
     <string name="widget_perm_open">Abrir permisos</string>
     <string name="widget_perm_manual">Añadirlo desde la pantalla de inicio</string>
 
@@ -147,7 +147,7 @@
     <string name="ob2_cap120">Puede ir a 120</string>
     <string name="ob2_cap90">Se queda en 90</string>
     <string name="ob2_cap60">Fijo en 60</string>
-    <string name="ob3_sub">Para que HyperOS no detenga Hyper120.</string>
+    <string name="ob3_sub">Para que HyperOS no detenga ZX Hyper.</string>
     <string name="ob3_s_refresh">Elige la tasa de refresco más alta en Ajustes de pantalla</string>
     <string name="ob3_s_battery">Ahorro de batería: Sin restricciones</string>
     <string name="ob3_s_autostart">Permitir inicio automático</string>
@@ -172,11 +172,11 @@
     <string name="check_report">Reportar en GitHub</string>
     <string name="check_faq">Ver la FAQ</string>
     <string name="check_verified">Prueba de pantalla superada</string>
-    <string name="check_measured">Prueba de Hyper120: %.1f FPS</string>
+    <string name="check_measured">Prueba de ZX Hyper: %.1f FPS</string>
     <string name="limit_note_short">*Los juegos van a la tasa que soportan. La etiqueta muestra el máximo de cada juego (60 MÁX se queda en 60).</string>
     <string name="upd_title">Actualización disponible</string>
-    <string name="upd_versions">Hyper120 v%1$s está lista. Tienes la v%2$s.</string>
-    <string name="upd_banner_title">Hyper120 v%s está disponible</string>
+    <string name="upd_versions">ZX Hyper v%1$s está lista. Tienes la v%2$s.</string>
+    <string name="upd_banner_title">ZX Hyper v%s está disponible</string>
     <string name="upd_kept">Tus juegos y ajustes se mantienen.</string>
     <string name="upd_now">Actualizar ahora</string>
     <string name="upd_later">Más tarde</string>
@@ -186,9 +186,9 @@
     <string name="apps_load_failed">No se pudieron cargar las apps instaladas.</string>
     <string name="check_result_modes">Frecuencia solicitada: %1$d Hz\nModo de pantalla observado: %2$d Hz</string>
     <string name="check_game_help">Comprobar este juego</string>
-    <string name="check_result_scope">Medición en la pantalla de Hyper120. Comprueba los FPS durante la partida.</string>
+    <string name="check_result_scope">Medición en la pantalla de ZX Hyper. Comprueba los FPS durante la partida.</string>
     <string name="game_settings_label">Ajustes de %1$s</string>
-    <string name="check_measurement_missing">FPS de la prueba de Hyper120 no disponibles</string>
+    <string name="check_measurement_missing">FPS de la prueba de ZX Hyper no disponibles</string>
     <string name="check_browse_apps">Ver aplicaciones instaladas</string>
     <string name="game_check_selected">Seleccionada • Solicitud configurada: %d Hz</string>
     <string name="game_check_unselected">Sin seleccionar • No se enviarán nuevas solicitudes</string>
@@ -196,19 +196,19 @@
     <string name="game_check_last_request">Última solicitud: %1$d Hz (hace %2$d s)</string>
     <string name="game_check_select_guide">Marca la aplicación en la lista para incluirla al pulsar Aplicar.</string>
     <string name="game_check_apply_guide">Pulsa Aplicar para enviar la solicitud y vuelve a abrir esta comprobación.</string>
-    <string name="game_check_play_guide">Juega una partida y consulta el contador de FPS del juego, si está disponible. Esta pantalla muestra la solicitud de Hyper120.</string>
+    <string name="game_check_play_guide">Juega una partida y consulta el contador de FPS del juego, si está disponible. Esta pantalla muestra la solicitud de ZX Hyper.</string>
     <string name="set_usage_title">Uso anónimo</string>
     <string name="set_usage_sub">Siempre activo. Envía un ID aleatorio y la versión cada 12 h como máximo para contar usuarios activos.</string>
     <string name="health_unsupported_title">Dispositivo no compatible</string>
-    <string name="health_unsupported_body">No se encontró PowerKeeper de Xiaomi. Hyper120 solo funciona en Xiaomi, Redmi y POCO con MIUI o HyperOS.</string>
+    <string name="health_unsupported_body">No se encontró PowerKeeper de Xiaomi. ZX Hyper solo funciona en Xiaomi, Redmi y POCO con MIUI o HyperOS.</string>
     <string name="health_saver_title">El ahorro de batería está activo</string>
     <string name="health_saver_body">El ahorro de batería puede limitar los juegos a 60 Hz. Desactívalo antes de probar.</string>
     <string name="health_open_battery">Ajustes de batería</string>
     <string name="health_below_max_title">Pantalla en %1$d Hz (el panel admite %2$d Hz)</string>
     <string name="health_below_max_body">Cambia Ajustes → Pantalla → Tasa de refresco a la opción más alta.</string>
-    <string name="report_blocked_unsupported">Hyper120 requiere PowerKeeper de Xiaomi. Los reportes están desactivados en dispositivos no compatibles.</string>
-    <string name="report_warn_unselected">Esta app no está seleccionada en Hyper120. Márcala y pulsa Aplicar antes de reportar.</string>
-    <string name="game_check_capped60_guide">Este juego se limita a 60 FPS en Android, así que Hyper120 no puede subirlo.</string>
+    <string name="report_blocked_unsupported">ZX Hyper requiere PowerKeeper de Xiaomi. Los reportes están desactivados en dispositivos no compatibles.</string>
+    <string name="report_warn_unselected">Esta app no está seleccionada en ZX Hyper. Márcala y pulsa Aplicar antes de reportar.</string>
+    <string name="game_check_capped60_guide">Este juego se limita a 60 FPS en Android, así que ZX Hyper no puede subirlo.</string>
     <string name="preflight_battery_saver">El ahorro de batería está ACTIVO: desactívalo para evitar límites de 60 Hz.</string>
     <string name="preflight_refresh_unknown">No se pudo leer la frecuencia del sistema; confirma que Pantalla → Tasa de refresco esté al máximo.</string>
     <string name="preflight_refresh_low">La frecuencia del sistema es %1$d Hz (el panel admite %2$d Hz).</string>
@@ -216,14 +216,14 @@
     <string name="ob3_continue_test">Continuar y probar</string>
     <string name="ob3_panel_limit">Android detecta una pantalla de menos de 90 Hz. Puedes continuar para ver las frecuencias disponibles.</string>
     <string name="ob3_low_setting">El teléfono indica una frecuencia baja. Elige una más alta en Pantalla o continúa con la prueba.</string>
-    <string name="ob4_title">Apoya a Hyper120</string>
+    <string name="ob4_title">Apoya a ZX Hyper</string>
     <string name="ob4_body">Esta app es gratis, de código abierto y sin anuncios.</string>
-    <string name="ob4_hs_note">Desarrollé Hyper120 en mi tiempo libre y todavía estoy en la secundaria. Si te ayuda a jugar más fluido, cada donación realmente me ayuda a seguir mejorándola.</string>
-    <string name="ob4_free_note">No es necesario pagar — pulsa Empezar para usar Hyper120 gratis.</string>
+    <string name="ob4_hs_note">Desarrollé ZX Hyper en mi tiempo libre y todavía estoy en la secundaria. Si te ayuda a jugar más fluido, cada donación realmente me ayuda a seguir mejorándola.</string>
+    <string name="ob4_free_note">No es necesario pagar — pulsa Empezar para usar ZX Hyper gratis.</string>
     <string name="ob4_wait">Empezar (%ds)</string>
     <string name="coffee_chip_1usd">Hasta $1 ayuda</string>
-    <string name="coffee_prompt_title">¿Mantener vivo a Hyper120?</string>
-    <string name="coffee_prompt_body">Hice Hyper120 en mi tiempo libre y todavía estoy en la secundaria. Es gratis y sin anuncios — incluso un café de $1 me ayuda a seguir corrigiendo errores y sacando actualizaciones.</string>
+    <string name="coffee_prompt_title">¿Mantener vivo a ZX Hyper?</string>
+    <string name="coffee_prompt_body">Hice ZX Hyper en mi tiempo libre y todavía estoy en la secundaria. Es gratis y sin anuncios — incluso un café de $1 me ayuda a seguir corrigiendo errores y sacando actualizaciones.</string>
     <string name="coffee_cta_1usd">Invítame a un café ($1+)</string>
     <string name="coffee_dont_ask">No preguntar</string>
     <string name="set_smart_apps_title">Añadir apps inteligentes</string>
@@ -265,7 +265,7 @@
     <string name="about_section_help">Ayuda y configuración</string>
     <string name="about_whats_new">Novedades</string>
     <string name="about_ping_body">Como mucho cada 12 h tras la configuración, la app llama a hyper120.aten-systems.site/api/ping con un ID de instalación aleatorio y la versión. Sin nombre, cuenta, ubicación ni lista de apps. Solo cuenta usuarios activos.</string>
-    <string name="plus_honest">El override de 120 Hz sigue gratis para siempre. Hyper120 quita el límite de 60 Hz de HyperOS y no puede saltarse el límite de FPS propio de un juego.</string>
+    <string name="plus_honest">El override de 120 Hz sigue gratis para siempre. ZX Hyper quita el límite de 60 Hz de HyperOS y no puede saltarse el límite de FPS propio de un juego.</string>
     <string name="log_empty">Nada aún. Aquí aparecen acciones como Aplicar y selecciones.</string>
     <string name="cl_50_title">5.0 · Kit completo para HyperOS</string>
     <string name="cl_50_1">Nuevo diseño de cuatro pestañas con barra flotante de cristal líquido y animaciones de 120 Hz</string>
@@ -279,7 +279,7 @@
     <string name="health_open_turbo">Abrir Game Turbo</string>
     <string name="health_got_it">Entendido</string>
     <string name="health_refused_title">Tu teléfono bloqueó la solicitud de 120 Hz</string>
-    <string name="health_refused_body">Revisa esto y pulsa Aplicar otra vez: pon el juego en Rendimiento en Game Turbo, activa el Inicio automático de Hyper120 y pon su Ahorro de batería en \"Sin restricciones\" (Quitar límites).</string>
+    <string name="health_refused_body">Revisa esto y pulsa Aplicar otra vez: pon el juego en Rendimiento en Game Turbo, activa el Inicio automático de ZX Hyper y pon su Ahorro de batería en \"Sin restricciones\" (Quitar límites).</string>
     <string name="dev_sec_rom">ROM e identidad</string>
     <string name="dev_sec_display">Pantalla y frecuencia</string>
     <string name="dev_sec_stack">Componentes de juego de HyperOS</string>
@@ -335,12 +335,12 @@
     <string name="adb_open_shizuku">Abrir Shizuku</string>
     <string name="adb_get_shizuku">Obtener Shizuku</string>
     <string name="adb_setup_title">Conectar Shizuku</string>
-    <string name="adb_setup_body">Shizuku da a Hyper120 el mismo acceso que \"adb shell\" sin root. Hay que iniciarlo tras cada reinicio.</string>
+    <string name="adb_setup_body">Shizuku da a ZX Hyper el mismo acceso que \"adb shell\" sin root. Hay que iniciarlo tras cada reinicio.</string>
     <string name="adb_step1">Instala Shizuku (Google Play o GitHub).</string>
     <string name="adb_step2">Ajustes → Sobre el teléfono → toca la versión del SO 7 veces para activar Opciones de desarrollador.</string>
     <string name="adb_step3">En Opciones de desarrollador activa Depuración inalámbrica (con Wi-Fi).</string>
     <string name="adb_step4">En Shizuku toca Emparejar, introduce el código de Depuración inalámbrica y toca Iniciar.</string>
-    <string name="adb_step5">Vuelve a Hyper120 y toca Permitir.</string>
+    <string name="adb_step5">Vuelve a ZX Hyper y toca Permitir.</string>
     <string name="adb_pc_cmd">Con un PC, ejecuta:</string>
     <string name="adb_open_dev">Abrir Opciones de desarrollador</string>
     <string name="adb_full_guide">Guía completa de Shizuku</string>
@@ -374,7 +374,7 @@
     <string name="debloat_confirm_uninstall">¿Quitar %s de tu usuario?</string>
     <string name="debloat_reversible">Reversible: Restaurar lo devuelve con sus datos.</string>
     <string name="debloat_danger_title">Paquete del sistema protegido</string>
-    <string name="debloat_danger_body">%1$s forma parte de HyperOS. %2$s.\n\nSi el teléfono falla después, restáuralo en la pestaña Quitados o con: adb shell pm enable &lt;paquete&gt;. Hyper120 solo lo desactivará, nunca lo quitará.</string>
+    <string name="debloat_danger_body">%1$s forma parte de HyperOS. %2$s.\n\nSi el teléfono falla después, restáuralo en la pestaña Quitados o con: adb shell pm enable &lt;paquete&gt;. ZX Hyper solo lo desactivará, nunca lo quitará.</string>
     <string name="debloat_danger_ack">Entiendo lo que se rompe</string>
     <string name="debloat_disable_anyway">Desactivar de todos modos</string>
     <string name="debloat_keep">Mantenerlo</string>
@@ -455,7 +455,7 @@
     <string name="chk_passed">%1$d de %2$d comprobaciones superadas</string>
     <string name="chk_healthy_n">%d bien</string>
     <string name="chk_attention_n">%d requieren atención</string>
-    <string name="chk_g_setup">Configuración de Hyper120</string>
+    <string name="chk_g_setup">Configuración de ZX Hyper</string>
     <string name="chk_g_sweep">Barrido del override</string>
     <string name="chk_g_system">Sistema</string>
     <string name="chk_g_security">Seguridad</string>
@@ -473,14 +473,14 @@
     <string name="automation_switch">Control con Tasker / MacroDroid</string>
     <string name="automation_sub">Permite que otras apps cambien la tasa, el override y la superposición</string>
     <string name="auto_title">Perfiles de juego</string>
-    <string name="auto_sub">Al abrir un juego, Hyper120 reenvía su tasa, y cambia la superposición. Todo vuelve al salir.</string>
+    <string name="auto_sub">Al abrir un juego, ZX Hyper reenvía su tasa, y cambia la superposición. Todo vuelve al salir.</string>
     <string name="auto_switch">Perfiles automáticos</string>
     <string name="auto_switch_sub">Juegos con ajustes propios: %d</string>
     <string name="auto_access">Detección de juego</string>
     <string name="auto_access_on">Acceso de uso permitido</string>
     <string name="auto_access_shizuku">Mediante Shizuku</string>
     <string name="auto_access_off">Permite el acceso de uso o conecta Shizuku</string>
-    <string name="auto_disclosure">Hyper120 necesita Acceso de uso para ver qué app está abierta y saber cuándo empieza y termina un juego.\n\nSolo mira el nombre de la app en pantalla. No se envía nada. Lo que se guarda se queda en este teléfono.</string>
+    <string name="auto_disclosure">ZX Hyper necesita Acceso de uso para ver qué app está abierta y saber cuándo empieza y termina un juego.\n\nSolo mira el nombre de la app en pantalla. No se envía nada. Lo que se guarda se queda en este teléfono.</string>
     <string name="auto_disclosure_ok">Abrir ajustes</string>
     <string name="auto_needs_bg">Activa el override en segundo plano en Inicio; esto funciona con él.</string>
     <string name="auto_how">Configura cada juego en su página: Juegos y apps → el icono de ajustes junto al juego.</string>

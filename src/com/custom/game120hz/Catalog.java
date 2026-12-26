@@ -52,7 +52,7 @@ final class Catalog {
                 conn = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
-                conn.setRequestProperty("User-Agent", "Hyper120/" + FpsApplier.appVersion(app));
+                conn.setRequestProperty("User-Agent", "ZX-Hyper/" + FpsApplier.appVersion(app));
                 if (conn.getResponseCode() != 200) return;
                 ByteArrayOutputStream buf = new ByteArrayOutputStream();
                 byte[] b = new byte[8192];

@@ -1,6 +1,6 @@
-Hyper120 lifts HyperOS and MIUI's 60Hz cap for selected games and apps on Xiaomi, Redmi and POCO devices — with no root and no PC required. Shizuku is optional.
+ZX Hyper lifts HyperOS and MIUI's 60Hz cap for selected games and apps on Xiaomi, Redmi and POCO devices — with no root and no PC required. Shizuku is optional.
 
-Instead of disabling PowerKeeper (which hurts standby battery life), Hyper120 sends the same per-game refresh-rate override broadcast that Xiaomi's own Joyose service uses:
+Instead of disabling PowerKeeper (which hurts standby battery life), ZX Hyper sends the same per-game refresh-rate override broadcast that Xiaomi's own Joyose service uses:
 com.xiaomi.joyose.OVERRIDE_GAME_FRESHRATE -> com.miui.powerkeeper
 
 PowerKeeper and adaptive refresh (is_smart_fps=1) remain enabled for everything else.
@@ -22,7 +22,7 @@ Features:
 Notes:
 - Only works on Xiaomi, Redmi and POCO devices with HyperOS or MIUI (PowerKeeper).
 - Cannot bypass a game's own internal 60 FPS cap (e.g. Roblox, Genshin Impact, Honkai: Star Rail).
-- On HyperOS, enable Autostart and set Battery saver -> No restrictions for Hyper120.
+- On HyperOS, enable Autostart and set Battery saver -> No restrictions for ZX Hyper.
 
 Privacy disclosure:
 No account, no ads, no third-party analytics SDKs. Sends an anonymous ping (random install ID + app version only) at most once every 12 hours to hyper120.aten-systems.site/api/ping to count active installs. Also fetches games.json, community.json, faq.json and version.json daily.

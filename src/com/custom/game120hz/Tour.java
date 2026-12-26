@@ -136,7 +136,9 @@ final class Tour {
         if (Build.VERSION.SDK_INT >= 33) h.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) back);
         ViewGroup root = h.findViewById(android.R.id.content);
         for (int i = 0; i < root.getChildCount(); i++) root.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        stage.animate().alpha(0f).setDuration(180).withEndAction(() -> root.removeView(stage)).start();
+        stage.animate().alpha(0f).scaleX(0.95f).scaleY(0.95f).setDuration(Motion.DUR_SHORT_4)
+            .setInterpolator(Motion.M3_EMPHASIZED_ACCEL)
+            .withEndAction(() -> root.removeView(stage)).start();
         scroll.smoothScrollTo(0, 0);
     }
 
@@ -170,8 +172,8 @@ final class Tour {
             bubble.setTranslationY(below ? to.bottom + h.dp(14) : Math.max(h.dp(40), to.top - h.dp(14) - bubble.getMeasuredHeight()));
             if (move != null) move.cancel();
             move = ValueAnimator.ofFloat(0f, 1f);
-            move.setDuration(260);
-            move.setInterpolator(new android.view.animation.DecelerateInterpolator());
+            move.setDuration(380);
+            move.setInterpolator(Motion.M3_EMPHASIZED);
             move.addUpdateListener(a -> {
                 float k = (float) a.getAnimatedValue();
                 hole.set(from.left + (to.left - from.left) * k, from.top + (to.top - from.top) * k,
@@ -179,6 +181,15 @@ final class Tour {
                 invalidate();
             });
             move.start();
+            if (Motion.enabled()) {
+                bubble.animate().cancel();
+                bubble.setAlpha(0f);
+                bubble.setScaleX(0.93f);
+                bubble.setScaleY(0.93f);
+                bubble.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                    .setDuration(Motion.DUR_MEDIUM_2)
+                    .setInterpolator(Motion.M3_EMPHASIZED_DECEL).start();
+            }
         }
 
         @Override protected void onSizeChanged(int w, int hh, int ow, int oh) {

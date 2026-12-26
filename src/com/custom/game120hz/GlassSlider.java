@@ -142,7 +142,7 @@ final class GlassSlider extends View {
         if (settle != null) settle.cancel();
         settle = ValueAnimator.ofFloat(at, Glass.quality);
         settle.setDuration(420);
-        settle.setInterpolator(Motion.SPRING_SOFT);
+        settle.setInterpolator(Motion.SPRING_EXPRESSIVE_DEFAULT);
         settle.addUpdateListener(v -> { at = (Float) v.getAnimatedValue(); invalidate(); });
         settle.start();
     }

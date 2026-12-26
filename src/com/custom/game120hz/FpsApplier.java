@@ -22,7 +22,7 @@ import java.util.UUID;
 
 /** Sends Joyose-compatible refresh-rate override broadcasts to PowerKeeper and auto-detects games. */
 public final class FpsApplier {
-    private static final String TAG = "Hyper120";
+    private static final String TAG = "ZXHyper";
     private static final String PREFS = "game_120hz_prefs";
     private static final String KEY_PACKAGES = "packages";
     private static final String KEY_IGNORED = "ignored_games";
@@ -691,7 +691,7 @@ public final class FpsApplier {
             + "Panel max: " + getMaxSupportedFps(ctx) + "Hz | Target: " + getTargetFps(ctx) + "Hz"
             + " | Phone refresh setting: " + (getSystemRefreshSetting(ctx) > 0 ? getSystemRefreshSetting(ctx) + "Hz" : "unknown") + "\n"
             + "PowerKeeper: " + (isPowerKeeperInstalled(ctx) ? "found" : "missing")
-            + " | Hyper120 v" + appVersion(ctx);
+            + " | ZX Hyper v" + appVersion(ctx);
     }
 
     /** True when Android Battery Saver / Power Save Mode is currently active. */
@@ -721,7 +721,7 @@ public final class FpsApplier {
             synchronized (PING_LOCK) {
                 sendUsagePing(app);
             }
-        }, "Hyper120 usage").start();
+        }, "ZX Hyper usage").start();
     }
 
     private static void sendUsagePing(Context ctx) {
@@ -751,7 +751,7 @@ public final class FpsApplier {
         }
     }
 
-    /** Records a distinct calendar day the user actively opened Hyper120. */
+    /** Records a distinct calendar day the user actively opened ZX Hyper. */
     /** The random install ID used by the usage ping (created on first use). */
     static String installId(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);

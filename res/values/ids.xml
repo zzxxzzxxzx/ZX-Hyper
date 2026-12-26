@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="motion_counter" type="id" />
+    <item name="motion_expand" type="id" />
+    <item name="motion_color" type="id" />
+    <item name="motion_corner" type="id" />
+    <item name="motion_morph" type="id" />
+    <item name="motion_bar" type="id" />
+    <item name="motion_dot" type="id" />
 </resources>

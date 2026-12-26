@@ -2,9 +2,9 @@
  {
   "key": "whitelist",
   "title": {
-   "en": "Whitelist Hyper120 from background killing",
-   "es": "Excluir Hyper120 del cierre en segundo plano",
-   "in": "Kecualikan Hyper120 dari penutupan latar"
+   "en": "Whitelist ZX Hyper from background killing",
+   "es": "Excluir ZX Hyper del cierre en segundo plano",
+   "in": "Kecualikan ZX Hyper dari penutupan latar"
   },
   "desc": {
    "en": "Doze whitelist + RUN_ANY_IN_BACKGROUND",

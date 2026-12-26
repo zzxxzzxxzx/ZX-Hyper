@@ -81,7 +81,7 @@ final class FaqData {
                 conn = (HttpURLConnection) new URL(REMOTE_URL).openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
-                conn.setRequestProperty("User-Agent", "Hyper120/" + FpsApplier.appVersion(app));
+                conn.setRequestProperty("User-Agent", "ZX-Hyper/" + FpsApplier.appVersion(app));
                 if (conn.getResponseCode() != 200) return;
                 String body;
                 try (InputStream in = conn.getInputStream()) {

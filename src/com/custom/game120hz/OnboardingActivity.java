@@ -225,9 +225,12 @@ public class OnboardingActivity extends Activity {
     }
 
     private int renderedPage = -1;
+    private final View[] dotViews = new View[4];
 
     private void render() {
         timerHandler.removeCallbacks(supportTick);
+        int prevPage = renderedPage;
+        float dir = prevPage < 0 ? 1f : (page >= prevPage ? 1f : -1f);
         body.removeAllViews();
         if (page == 0 && !FpsApplier.isPowerKeeperInstalled(this)) body.addView(otherPhone());
         if (page == 0 && updater) pageWhatsNew();
@@ -246,21 +249,61 @@ public class OnboardingActivity extends Activity {
             setupScroll.post(() -> setupScroll.scrollTo(0, 0));
         }
 
-        body.setAlpha(0f);
-        body.setTranslationX(dp(16));
-        body.animate().alpha(1f).translationX(0).setDuration(220).start();
-
-        dots.removeAllViews();
-        for (int i = 0; i < 4; i++) {
-            View d = new View(this);
-            boolean on = i == page;
-            d.setBackground(UiHelper.pillBg(this, on ? UiHelper.COL_PRIMARY : UiHelper.COL_OUTLINE, 0, 99));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(on ? 22 : 8), dp(8));
-            lp.leftMargin = dp(4);
-            lp.rightMargin = dp(4);
-            dots.addView(d, lp);
+        if (Motion.enabled()) {
+            body.animate().cancel();
+            body.setAlpha(0f);
+            body.setTranslationX(dir * dp(28));
+            body.setScaleX(0.97f);
+            body.setScaleY(0.97f);
+            body.animate().alpha(1f).translationX(0f).scaleX(1f).scaleY(1f)
+                .setDuration(Motion.DUR_MEDIUM_3).setInterpolator(Motion.M3_EMPHASIZED_DECEL).start();
+            Motion.stagger(body, 6);
+        } else {
+            body.setAlpha(1f);
+            body.setTranslationX(0f);
+            body.setScaleX(1f);
+            body.setScaleY(1f);
         }
-        skipBtn.setVisibility(page == 0 || (page == 1 && understood) ? View.VISIBLE : View.INVISIBLE);
+
+        if (dots.getChildCount() == 0) {
+            for (int i = 0; i < 4; i++) {
+                View d = new View(this);
+                boolean on = i == page;
+                d.setBackground(UiHelper.pillBg(this, on ? UiHelper.COL_PRIMARY : UiHelper.COL_OUTLINE, 0, 99));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(on ? 24 : 8), dp(8));
+                lp.leftMargin = dp(4);
+                lp.rightMargin = dp(4);
+                dots.addView(d, lp);
+                dotViews[i] = d;
+            }
+        } else {
+            for (int i = 0; i < 4; i++) {
+                View d = dotViews[i];
+                if (d == null) continue;
+                boolean on = i == page;
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) d.getLayoutParams();
+                int targetW = dp(on ? 24 : 8);
+                int curW = lp.width;
+                Object old = d.getTag(R.id.motion_dot);
+                if (old instanceof android.animation.ValueAnimator) ((android.animation.ValueAnimator) old).cancel();
+                d.setBackground(UiHelper.pillBg(this, on ? UiHelper.COL_PRIMARY : UiHelper.COL_OUTLINE, 0, 99));
+                if (Motion.enabled() && curW != targetW) {
+                    android.animation.ValueAnimator a = android.animation.ValueAnimator.ofInt(curW, targetW);
+                    a.setDuration(Motion.DUR_MEDIUM_2);
+                    a.setInterpolator(Motion.SPRING_EXPRESSIVE_DEFAULT);
+                    a.addUpdateListener(an -> {
+                        lp.width = (Integer) an.getAnimatedValue();
+                        d.setLayoutParams(lp);
+                    });
+                    d.setTag(R.id.motion_dot, a);
+                    a.start();
+                } else {
+                    lp.width = targetW;
+                    d.setLayoutParams(lp);
+                }
+            }
+        }
+        Motion.morphVisibility(skipBtn, page == 0 || (page == 1 && understood), View.INVISIBLE);
         styleNext();
     }
 
@@ -562,6 +605,7 @@ public class OnboardingActivity extends Activity {
         t.setBackground(UiHelper.ripple(this, UiHelper.pillBg(this, done ? UiHelper.alpha(UiHelper.COL_TEAL, 0.08f) : UiHelper.COL_SURFACE,
             done ? UiHelper.alpha(UiHelper.COL_TEAL, 0.4f) : UiHelper.COL_OUTLINE, 20), 20));
         t.setOnClickListener(open);
+        Motion.pressable(t, 0.97f);
 
         FrameLayout num = new FrameLayout(this);
         num.setBackground(done ? UiHelper.gradientBg(this, 99, UiHelper.COL_FILL_TEAL, 0xFF5EEAD4)

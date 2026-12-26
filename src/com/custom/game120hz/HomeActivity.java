@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** Hyper120 home: target refresh rate, background settings and the app picker. */
+/** ZX Hyper home: target refresh rate, background settings and the app picker. */
 public class HomeActivity extends Activity implements Subpages.Owner {
     static final String EXTRA_TAB = "tab";
     static final int TAB_HOME = 0, TAB_FEATURES = 1, TAB_DEVICE = 2, TAB_ABOUT = 3;
@@ -293,18 +293,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         mainScroll = in;
         if (tab == TAB_HOME) updateHealth();   // another tab's apply may have been refused or gone through
         float dir = prev < 0 ? 0 : (tab > prev ? 1 : -1);
-        if (out != null) {
-            out.animate().cancel();
-            out.animate().alpha(0f).translationX(-dir * dp(28)).setDuration(170).setInterpolator(Motion.EASE_IN_OUT)
-                .withEndAction(() -> { out.setVisibility(View.GONE); out.setTranslationX(0); out.setAlpha(1f); }).start();
-        }
-        in.animate().cancel();
-        in.setVisibility(View.VISIBLE);
-        in.setAlpha(0f);
-        in.setTranslationX(dir * dp(36));
-        in.animate().alpha(1f).translationX(0).setStartDelay(out != null ? 60 : 0).setDuration(340)
-            .setInterpolator(Motion.EASE_OUT)
-            .setUpdateListener(an -> { nav.backdropChanged(); Glass.Light.I.poke(); }).start();
+        Motion.sharedAxisX(out, in, dir, () -> { nav.backdropChanged(); Glass.Light.I.poke(); });
         in.bringToFront();
         if (nav != null && nav.selectedIndex() != tab) nav.setSelected(tab, true);
         if (deviceTab != null) deviceTab.setLive(tab == TAB_DEVICE);
@@ -364,10 +353,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         content.addView(buildHeader());
         healthSlot = new LinearLayout(this);
         healthSlot.setOrientation(LinearLayout.VERTICAL);
+        Motion.enableLayoutTransition(healthSlot);
         content.addView(healthSlot);
         content.addView(buildHero());
         bannerSlot = new LinearLayout(this);
         bannerSlot.setOrientation(LinearLayout.VERTICAL);
+        Motion.enableLayoutTransition(bannerSlot);
         if (!Plus.STORE) content.addView(bannerSlot);   // tips are all that pays for this build: ask right under the main card
         content.addView(buildSettings());
         if (Plus.STORE) content.addView(bannerSlot);
@@ -907,7 +898,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         int active = FpsApplier.getEffectiveTargetFps(this);
         int shown = 0;
         try { shown = Integer.parseInt(hzNumber.getText().toString()); } catch (Exception ignored) {}
-        Motion.countTo(hzNumber, shown == 0 ? active : shown, active, "", 420);
+        Motion.countTo(hzNumber, shown == 0 ? active : shown, active, "", Motion.DUR_MEDIUM_4);
+        if (shown != 0 && shown != active && hzNumber.isAttachedToWindow()) Motion.popBadge(hzNumber);
         if (checkResultTarget != active) {
             checkResultTarget = 0;
             checkBox.setVisibility(View.GONE);
@@ -1320,8 +1312,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             c.setOnClickListener(v -> {
                 filter = f;
                 updateFilterChips();
-                refreshList();
+                Motion.popBadge(c);
+                refreshList(true);
             });
+            Motion.pressable(c, 0.93f);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
             lp.rightMargin = dp(8);
@@ -1417,8 +1411,9 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
         head.setOnClickListener(v -> {
             boolean show = list.getVisibility() != View.VISIBLE;
-            list.setVisibility(show ? View.VISIBLE : View.GONE);
-            chev.animate().rotation(show ? 270 : 90).setDuration(180).start();
+            Motion.expand(list, show);
+            chev.animate().rotation(show ? 270f : 90f).setDuration(Motion.DUR_MEDIUM_2)
+                .setInterpolator(Motion.SPRING_DEFAULT_SPATIAL).start();
         });
         faqSlot.addView(card);
     }
@@ -1505,7 +1500,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                         smallIcon(pm.getApplicationIcon(ai)), game, smart));
                 }
             } catch (RuntimeException ex) {
-                android.util.Log.w("Hyper120", "Could not load installed apps", ex);
+                android.util.Log.w("ZXHyper", "Could not load installed apps", ex);
                 failed = true;
             }
             boolean loadFailed = failed;
@@ -1536,6 +1531,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     }
 
     private void refreshList() {
+        refreshList(false);
+    }
+
+    private void refreshList(boolean animateRows) {
         int pass = ++listPass;
         listCard.removeAllViews();
         List<AppEntry> show = new ArrayList<>();
@@ -1557,11 +1556,15 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             listCard.addView(actionChip(getString(R.string.check_retry), UiHelper.COL_PRIMARY,
                 v -> loadInstalledAppsAsync()));
         }
-        addRows(show, 0, pass);
+        addRows(show, 0, pass, animateRows);
     }
 
     /** Home stays smooth while a long list fills in: a screenful now, the rest a few rows per frame. */
     private void addRows(List<AppEntry> show, int from, int pass) {
+        addRows(show, from, pass, false);
+    }
+
+    private void addRows(List<AppEntry> show, int from, int pass, boolean animateRows) {
         if (pass != listPass || isDestroyed()) return;
         int to = Math.min(show.size(), from + (from == 0 ? 10 : 4));
         for (int i = from; i < to; i++) {
@@ -1571,8 +1574,9 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             if (i > 0) listCard.addView(UiHelper.divider(this, 56));
             if (e.row.getParent() != null) ((ViewGroup) e.row.getParent()).removeView(e.row);
             listCard.addView(e.row);
+            if (animateRows && i < 8) Motion.enter(e.row, 22L * i);
         }
-        if (to < show.size()) listCard.postOnAnimation(() -> addRows(show, to, pass));
+        if (to < show.size()) listCard.postOnAnimation(() -> addRows(show, to, pass, false));
     }
 
     private void buildRow(AppEntry e) {
@@ -1918,7 +1922,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         String[] results = {"Works above 60", "Stuck at 60", "Not sure"};
         int[] icons = {R.drawable.ui_check, R.drawable.ui_flag, R.drawable.ui_info};
         for (int i = 0; i < 3; i++) {
-            if (i == 0 && (!selected || cap60)) continue;   // above 60 is not Hyper120's doing, or not possible
+            if (i == 0 && (!selected || cap60)) continue;   // above 60 is not ZX Hyper's doing, or not possible
             if (i == 1 && !stuckPossible) continue;   // nothing above 60 was asked for, so it cannot be stuck
             final String result = results[i];
             TextView b = UiHelper.button(this, getString(labels[i]), icons[i], i == 0, v -> {
@@ -1953,8 +1957,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             + "### Device\n```\n" + FpsApplier.deviceReport(this) + "\n```\n\n"
             + "### Notes\n- FPS options shown in the game:\n- Selected FPS option, graphics preset and game mode:"
             + "\n- Observed gameplay FPS and measurement tool:\n- Low immediately or drops after a few minutes?:\n"
-            + "- Hyper120 display test: " + (checkResultTarget > 0
-                ? String.format(Locale.US, "requested %d Hz | display %d Hz | Hyper120 test %.1f FPS",
+            + "- ZX Hyper display test: " + (checkResultTarget > 0
+                ? String.format(Locale.US, "requested %d Hz | display %d Hz | ZX Hyper test %.1f FPS",
                     checkResultTarget, checkDisplayHz, checkMeasuredFps) : "not run for current target") + "\n"
             + FpsApplier.backgroundReport(this)
             + (result.equals("Not sure") ? "" : Community.reportBlock(this, e.packageName, result.startsWith("Works")));
@@ -1968,7 +1972,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
     private void styleCheck(AppEntry e, boolean animate) {
         boolean on = selectedPackages.contains(e.packageName);
-        e.settings.setVisibility(e.isGame || on ? View.VISIBLE : View.GONE);
+        if (animate) Motion.morphVisibility(e.settings, e.isGame || on);
+        else e.settings.setVisibility(e.isGame || on ? View.VISIBLE : View.GONE);
         GradientDrawable d;
         if (on) {
             d = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -1981,11 +1986,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         d.setShape(GradientDrawable.OVAL);
         e.check.setBackground(d);
         e.check.getChildAt(0).setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-        if (animate) {
-            e.check.setScaleX(0.7f);
-            e.check.setScaleY(0.7f);
-            e.check.animate().scaleX(1f).scaleY(1f).setDuration(260)
-                .setInterpolator(new OvershootInterpolator(2.5f)).start();
+        if (animate && Motion.enabled()) {
+            e.check.animate().cancel();
+            e.check.setScaleX(0.68f);
+            e.check.setScaleY(0.68f);
+            e.check.animate().scaleX(1f).scaleY(1f).setDuration(Motion.DUR_MEDIUM_2)
+                .setInterpolator(Motion.SPRING_EXPRESSIVE_FAST).start();
         }
     }
 
@@ -2029,19 +2035,21 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     private void animateApplyButton(FpsApplier.ApplyResult res) {
         ui.removeCallbacks(resetBtnRunnable);
         applyBtn.animate().cancel();
-        applyBtn.setScaleX(0.96f);
-        applyBtn.setScaleY(0.96f);
-        applyBtn.animate().scaleX(1f).scaleY(1f).setDuration(240)
-            .setInterpolator(new DecelerateInterpolator()).start();
+        if (Motion.enabled()) {
+            applyBtn.setScaleX(0.93f);
+            applyBtn.setScaleY(0.93f);
+            applyBtn.animate().scaleX(1f).scaleY(1f).setDuration(Motion.DUR_MEDIUM_3)
+                .setInterpolator(Motion.SPRING_EXPRESSIVE_DEFAULT).start();
+        }
         if (res.powerKeeperFound && !res.refused) {
             applyBtn.setText(getString(R.string.btn_sent, res.fps, res.count));
             setButtonIcon(R.drawable.ui_check);
-            applyBtn.setBackground(UiHelper.ripple(this,
-                UiHelper.gradientBg(this, 18, UiHelper.COL_FILL_TEAL, 0xFF5EEAD4), 18));
+            Motion.animateGradient(applyBtn, 18, UiHelper.COL_FILL, UiHelper.COL_FILL_2,
+                UiHelper.COL_FILL_TEAL, 0xFF5EEAD4);
         } else {
             applyBtn.setText(getString(res.refused ? R.string.health_refused_title : R.string.btn_pk_not_found));
-            applyBtn.setBackground(UiHelper.ripple(this,
-                UiHelper.gradientBg(this, 18, UiHelper.COL_WARN, 0xFFFCD34D), 18));
+            Motion.animateGradient(applyBtn, 18, UiHelper.COL_FILL, UiHelper.COL_FILL_2,
+                UiHelper.COL_WARN, 0xFFFCD34D);
         }
         ui.postDelayed(resetBtnRunnable, 1500);
     }
@@ -2049,7 +2057,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     // ---------------------------------------------------------------- apply check
 
     /**
-     * After Apply: sends the same rate to Hyper120 itself, asks for that display mode on this window,
+     * After Apply: sends the same rate to ZX Hyper itself, asks for that display mode on this window,
      * keeps the button animating (HyperOS drops the rate on a still screen) and times every frame.
      * The median over ~1.6 s shows whether the phone really switched.
      */
@@ -2171,7 +2179,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         boolean verified = verdict == CHECK_VERIFIED;
         boolean partial = verdict == CHECK_PARTIAL;
         boolean raiseSetting = partial && phoneSettingBelow(fps, FpsApplier.getSystemRefreshSetting(this));
-        appendLog(String.format(Locale.US, "Check %dHz: display %dHz, Hyper120 test %.1f FPS",
+        appendLog(String.format(Locale.US, "Check %dHz: display %dHz, ZX Hyper test %.1f FPS",
             fps, displayHz, measured));
         resetApplyButton();
 
@@ -2225,7 +2233,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         checkResultTarget = fps;
         checkDisplayHz = displayHz;
         checkMeasuredFps = measured;
-        checkBox.setVisibility(View.VISIBLE);
+        Motion.expand(checkBox, true);
     }
 
     /** GitHub build only: Google Play payments must go through Play Billing. */
@@ -2309,7 +2317,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             String title = "[Compatibility] " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL
                 + " (" + android.os.Build.DEVICE + ") - Apply check: " + Math.round(measured) + " FPS at " + fps + "Hz";
             String body = "### Device & check result\n```\n" + FpsApplier.deviceReport(this) + "\n"
-                + String.format(Locale.US, "Apply check: requested %dHz | display mode %dHz | Hyper120 test %.1f FPS (median)",
+                + String.format(Locale.US, "Apply check: requested %dHz | display mode %dHz | ZX Hyper test %.1f FPS (median)",
                     fps, displayHz, measured)
                 + "\n```\n\n### Games tested & notes\n- Autostart ON & Battery saver = No restrictions?\n- Games tested:\n"
                 + FpsApplier.backgroundReport(this);
