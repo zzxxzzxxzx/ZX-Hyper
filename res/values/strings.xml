@@ -67,7 +67,7 @@
     <string name="about_update_sub">You\'re on v%s</string>
     <string name="about_coffee">Buy me a coffee</string>
     <string name="about_coffee_sub">ZX Hyper is free. Tips keep updates coming.</string>
-    <string name="about_footer">Made by Rohan Reyes · Open source</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Open source (forked from Hyper120)</string>
     <string name="upd_checking">Checking GitHub releases…</string>
     <string name="upd_available">v%s is available. Tap to download.</string>
     <string name="upd_current">You\'re up to date (v%s)</string>
@@ -295,8 +295,8 @@
     <string name="about_ping_body">At most every 12 h after setup, the app calls hyper120.aten-systems.site/api/ping with a random install ID and the app version. No name, account, location or app list. It only counts active users.</string>
     <string name="plus_honest">Core 120Hz override stays free forever. ZX Hyper lifts HyperOS\'s 60Hz cap and cannot bypass a game\'s own internal FPS limit.</string>
     <string name="log_empty">Nothing yet. Actions like Apply and selections show up here.</string>
-    <string name="cl_50_title">5.0 · All-round HyperOS toolkit</string>
-    <string name="cl_50_1">New four-tab layout with a floating Liquid Glass bar and 120 Hz spring animations</string>
+    <string name="cl_50_title">1.0.0 · ZX Hyper initial release</string>
+    <string name="cl_50_1">Full ZX Hyper rebrand with Material 3 &amp; M3 Expressive motion across every screen, transition, sheet, accordion, chip, switch, button, tour and overlay</string>
     <string name="cl_50_2" formatted="false">Live game FPS overlay with Shizuku (FPS, frame time, 1% low); Standard mode without it</string>
     <string name="cl_50_3">Device tab: ROM region decoder, display modes, battery watts, CPU/GPU temperatures</string>
     <string name="cl_50_4">Features tab: 40+ hidden HyperOS settings, activity explorer, feature flags</string>

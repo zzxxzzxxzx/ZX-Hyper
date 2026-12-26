@@ -58,7 +58,7 @@
     <string name="about_update_sub">Você está na v%s</string>
     <string name="about_coffee">Me pague um café</string>
     <string name="about_coffee_sub">O ZX Hyper é grátis. Gorjetas mantêm as atualizações.</string>
-    <string name="about_footer">Feito por Rohan Reyes · Código aberto</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Código aberto (fork de Hyper120)</string>
     <string name="upd_checking">Consultando versões no GitHub…</string>
     <string name="upd_available">v%s disponível. Toque para baixar.</string>
     <string name="upd_current">Você está atualizado (v%s)</string>
@@ -262,7 +262,7 @@
     <string name="about_whats_new">Novidades</string>
     <string name="about_ping_body">No máximo a cada 12 h após a configuração, o app acessa hyper120.aten-systems.site/api/ping com um ID de instalação aleatório e a versão do app. Sem nome, conta, localização ou lista de apps. Só conta usuários ativos.</string>
     <string name="log_empty">Nada ainda. Ações como Aplicar e seleções aparecem aqui.</string>
-    <string name="cl_50_title">5.0 · Kit completo para HyperOS</string>
+    <string name="cl_50_title">1.0.0 · Lançamento inicial do ZX Hyper</string>
     <string name="cl_50_1">Novo layout de quatro abas com barra Liquid Glass flutuante e animações de mola a 120 Hz</string>
     <string name="cl_50_2" formatted="false">Overlay de FPS do jogo ao vivo com Shizuku (FPS, tempo de quadro, 1% low); modo padrão sem ele</string>
     <string name="cl_50_3">Aba Device: região da ROM, modos de tela, watts da bateria, temperaturas de CPU/GPU</string>

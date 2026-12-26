@@ -1,12 +1,12 @@
 name: Device Compatibility Report
-description: Report whether Hyper120 works or is locked at 60Hz on your Xiaomi / Redmi / POCO device
+description: Report whether ZX Hyper works or is locked at 60Hz on your Xiaomi / Redmi / POCO device
 title: "[Compatibility] "
 labels: ["compatibility"]
 body:
   - type: dropdown
     id: status
     attributes:
-      label: What happened in the Hyper120 test?
+      label: What happened in the ZX Hyper test?
       options:
         - "The test reached the requested rate or higher"
         - "The test stayed below the requested rate"
@@ -31,7 +31,7 @@ body:
   - type: textarea
     id: tester
     attributes:
-      label: Apply / Check this game report (Hyper120 → Apply → Check this game)
+      label: Apply / Check this game report (ZX Hyper → Apply → Check this game)
       placeholder: "Include the requested rate, display mode, measured test FPS, and last request time."
   - type: textarea
     id: notes

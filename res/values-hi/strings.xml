@@ -58,7 +58,7 @@
     <string name="about_update_sub">आपके पास v%s है</string>
     <string name="about_coffee">मुझे कॉफ़ी पिलाएँ</string>
     <string name="about_coffee_sub">ZX Hyper मुफ़्त है। टिप से अपडेट आते रहते हैं।</string>
-    <string name="about_footer">Rohan Reyes ने बनाया · ओपन सोर्स</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · ओपन सोर्स (Hyper120 से फोर्क)</string>
     <string name="upd_checking">GitHub रिलीज़ देख रहे हैं…</string>
     <string name="upd_available">v%s आ गया है। डाउनलोड के लिए टैप करें।</string>
     <string name="upd_current">आप अप-टू-डेट हैं (v%s)</string>
@@ -262,7 +262,7 @@
     <string name="about_whats_new">नया क्या है</string>
     <string name="about_ping_body">सेटअप के बाद ज़्यादा से ज़्यादा हर 12 h में ऐप एक रैंडम इंस्टॉल ID और ऐप वर्शन के साथ hyper120.aten-systems.site/api/ping को कॉल करता है। न नाम, न अकाउंट, न लोकेशन, न ऐप लिस्ट। यह सिर्फ़ एक्टिव यूज़र गिनता है।</string>
     <string name="log_empty">अभी कुछ नहीं। अप्लाई और चुनाव जैसे काम यहाँ दिखेंगे।</string>
-    <string name="cl_50_title">5.0 · पूरा HyperOS टूलकिट</string>
+    <string name="cl_50_title">1.0.0 · ZX Hyper पहली रिलीज़</string>
     <string name="cl_50_1">तैरते Liquid Glass बार और 120 Hz स्प्रिंग एनिमेशन वाला नया चार-टैब लेआउट</string>
     <string name="cl_50_2" formatted="false">Shizuku के साथ लाइव गेम FPS ओवरले (FPS, फ़्रेम टाइम, 1% low); बिना उसके स्टैंडर्ड मोड</string>
     <string name="cl_50_3">डिवाइस टैब: ROM रीजन डिकोडर, डिस्प्ले मोड, बैटरी वॉट, CPU/GPU तापमान</string>

@@ -1,13 +1,13 @@
 name: Bug Report
-description: Report a bug, crash, or UI issue in Hyper120
+description: Report a bug, crash, or UI issue in ZX Hyper
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: input
     id: version
     attributes:
-      label: Hyper120 Version
-      placeholder: "e.g. v3.9"
+      label: ZX Hyper Version
+      placeholder: "e.g. v1.0.0"
     validations:
       required: true
   - type: input

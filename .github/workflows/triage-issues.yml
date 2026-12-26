@@ -62,7 +62,7 @@ jobs:
               await addLabels(["not-a-game"]);
               await closeIssue(
                 "not_planned",
-                "Thanks for reporting! Hyper120 targets **games** via Xiaomi's PowerKeeper override. Non-game apps are controlled by HyperOS Display → Refresh rate → Apps."
+                "Thanks for reporting! ZX Hyper targets **games** via Xiaomi's PowerKeeper override. Non-game apps are controlled by HyperOS Display → Refresh rate → Apps."
               );
               return;
             }
@@ -71,7 +71,7 @@ jobs:
               await addLabels(["unsupported-device"]);
               await closeIssue(
                 "not_planned",
-                "Thanks for trying Hyper120! Your device does not have **Xiaomi PowerKeeper**, which Hyper120 requires. Only Xiaomi / Redmi / POCO phones running MIUI or HyperOS are supported."
+                "Thanks for trying ZX Hyper! Your device does not have **Xiaomi PowerKeeper**, which ZX Hyper requires. Only Xiaomi / Redmi / POCO phones running MIUI or HyperOS are supported."
               );
               return;
             }

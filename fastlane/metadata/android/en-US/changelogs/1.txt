@@ -1,0 +1,4 @@
+- Initial ZX Hyper v1.0.0 release with full rebrand across all 7 locales and tools
+- Complete Material 3 & M3 Expressive motion system across every screen, transition, sheet, accordion, chip, switch, button, tour and overlay
+- Automated GitHub Actions APK builds and releases with SHA-256 verification
+- All core HyperOS/MIUI 90–185 Hz override features, Liquid Glass UI, Check gauge, Device Check, Live FPS overlay and HyperOS tools

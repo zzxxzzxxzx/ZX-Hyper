@@ -58,7 +58,7 @@
     <string name="about_update_sub">Nasa v%s ka</string>
     <string name="about_coffee">Ilibre mo ako ng kape</string>
     <string name="about_coffee_sub">Libre ang ZX Hyper. Tips ang nagpapatuloy ng updates.</string>
-    <string name="about_footer">Gawa ni Rohan Reyes · Open source</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Open source (fork mula sa Hyper120)</string>
     <string name="upd_checking">Chine-check ang GitHub releases…</string>
     <string name="upd_available">May v%s na. I-tap para i-download.</string>
     <string name="upd_current">Updated ka na (v%s)</string>
@@ -262,7 +262,7 @@
     <string name="about_whats_new">Ano\'ng bago</string>
     <string name="about_ping_body">Pinakamadalas kada 12 h pagkatapos ng setup, tinatawag ng app ang hyper120.aten-systems.site/api/ping na may random install ID at app version. Walang pangalan, account, location o app list. Binibilang lang nito ang active users.</string>
     <string name="log_empty">Wala pa. Lalabas dito ang actions tulad ng Apply at pagpili.</string>
-    <string name="cl_50_title">5.0 · All-round HyperOS toolkit</string>
+    <string name="cl_50_title">1.0.0 · Unang release ng ZX Hyper</string>
     <string name="cl_50_1">Bagong four-tab layout na may floating Liquid Glass bar at 120 Hz spring animations</string>
     <string name="cl_50_2" formatted="false">Live game FPS overlay gamit ang Shizuku (FPS, frame time, 1% low); Standard mode kung wala</string>
     <string name="cl_50_3">Device tab: ROM region decoder, display modes, battery watts, CPU/GPU temperatures</string>

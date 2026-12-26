@@ -59,7 +59,7 @@
     <string name="about_update_sub">Tienes la v%s</string>
     <string name="about_coffee">Invítame a un café</string>
     <string name="about_coffee_sub">ZX Hyper es gratis. Las propinas mantienen las actualizaciones.</string>
-    <string name="about_footer">Hecho por Rohan Reyes · Código abierto</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Código abierto (fork de Hyper120)</string>
     <string name="upd_checking">Buscando versiones en GitHub…</string>
     <string name="upd_available">La v%s está disponible. Toca para descargar.</string>
     <string name="upd_current">Estás al día (v%s)</string>
@@ -267,7 +267,7 @@
     <string name="about_ping_body">Como mucho cada 12 h tras la configuración, la app llama a hyper120.aten-systems.site/api/ping con un ID de instalación aleatorio y la versión. Sin nombre, cuenta, ubicación ni lista de apps. Solo cuenta usuarios activos.</string>
     <string name="plus_honest">El override de 120 Hz sigue gratis para siempre. ZX Hyper quita el límite de 60 Hz de HyperOS y no puede saltarse el límite de FPS propio de un juego.</string>
     <string name="log_empty">Nada aún. Aquí aparecen acciones como Aplicar y selecciones.</string>
-    <string name="cl_50_title">5.0 · Kit completo para HyperOS</string>
+    <string name="cl_50_title">1.0.0 · Lanzamiento inicial de ZX Hyper</string>
     <string name="cl_50_1">Nuevo diseño de cuatro pestañas con barra flotante de cristal líquido y animaciones de 120 Hz</string>
     <string name="cl_50_2" formatted="false">Superposición de FPS reales con Shizuku (FPS, tiempo por fotograma, 1% bajo); modo estándar sin él</string>
     <string name="cl_50_3">Pestaña Dispositivo: región de la ROM, modos de pantalla, vatios, temperaturas CPU/GPU</string>

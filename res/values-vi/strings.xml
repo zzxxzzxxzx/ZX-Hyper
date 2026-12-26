@@ -57,7 +57,7 @@
     <string name="about_update_sub">Bạn đang dùng v%s</string>
     <string name="about_coffee">Mời tôi ly cà phê</string>
     <string name="about_coffee_sub">ZX Hyper miễn phí. Tiền tip giúp có thêm bản cập nhật.</string>
-    <string name="about_footer">Tạo bởi Rohan Reyes · Mã nguồn mở</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Mã nguồn mở (fork từ Hyper120)</string>
     <string name="upd_checking">Đang kiểm tra bản phát hành GitHub…</string>
     <string name="upd_available">Đã có v%s. Chạm để tải.</string>
     <string name="upd_current">Bạn đang dùng bản mới nhất (v%s)</string>
@@ -261,7 +261,7 @@
     <string name="about_whats_new">Có gì mới</string>
     <string name="about_ping_body">Tối đa mỗi 12 giờ sau khi thiết lập, ứng dụng gọi hyper120.aten-systems.site/api/ping kèm ID cài đặt ngẫu nhiên và phiên bản ứng dụng. Không có tên, tài khoản, vị trí hay danh sách ứng dụng. Chỉ để đếm người dùng hoạt động.</string>
     <string name="log_empty">Chưa có gì. Các thao tác như Áp dụng và chọn sẽ hiện ở đây.</string>
-    <string name="cl_50_title">5.0 · Bộ công cụ HyperOS toàn diện</string>
+    <string name="cl_50_title">1.0.0 · Bản phát hành đầu tiên ZX Hyper</string>
     <string name="cl_50_1">Bố cục bốn tab mới với thanh Liquid Glass nổi và hiệu ứng lò xo 120 Hz</string>
     <string name="cl_50_2" formatted="false">Overlay FPS game trực tiếp với Shizuku (FPS, thời gian khung hình, 1% low); chế độ chuẩn khi không có</string>
     <string name="cl_50_3">Tab Device: giải mã vùng ROM, chế độ màn hình, watt pin, nhiệt độ CPU/GPU</string>

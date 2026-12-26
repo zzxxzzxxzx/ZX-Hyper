@@ -58,7 +58,7 @@
     <string name="about_update_sub">Versi kamu v%s</string>
     <string name="about_coffee">Traktir saya kopi</string>
     <string name="about_coffee_sub">ZX Hyper gratis. Donasi membantu pembaruan terus berjalan.</string>
-    <string name="about_footer">Dibuat oleh Rohan Reyes · Open source</string>
+    <string name="about_footer">ZX Hyper · zzxxzzxxzx · Open source (fork dari Hyper120)</string>
     <string name="upd_checking">Memeriksa rilis GitHub…</string>
     <string name="upd_available">v%s tersedia. Ketuk untuk mengunduh.</string>
     <string name="upd_current">Sudah versi terbaru (v%s)</string>
@@ -266,7 +266,7 @@
     <string name="about_ping_body">Paling sering tiap 12 jam setelah penyiapan, aplikasi memanggil hyper120.aten-systems.site/api/ping dengan ID instalasi acak dan versi aplikasi. Tanpa nama, akun, lokasi atau daftar aplikasi. Hanya menghitung pengguna aktif.</string>
     <string name="plus_honest">Override 120Hz inti tetap gratis selamanya. ZX Hyper membuka batas 60Hz HyperOS dan tidak bisa melewati batas FPS internal game.</string>
     <string name="log_empty">Belum ada. Aksi seperti Terapkan dan pilihan muncul di sini.</string>
-    <string name="cl_50_title">5.0 · Toolkit HyperOS lengkap</string>
+    <string name="cl_50_title">1.0.0 · Rilis awal ZX Hyper</string>
     <string name="cl_50_1">Tata letak empat tab dengan bilah Liquid Glass melayang dan animasi pegas 120 Hz</string>
     <string name="cl_50_2" formatted="false">Overlay FPS game live dengan Shizuku (FPS, frame time, 1% low); mode Standar tanpanya</string>
     <string name="cl_50_3">Tab Perangkat: dekoder region ROM, mode layar, watt baterai, suhu CPU/GPU</string>
