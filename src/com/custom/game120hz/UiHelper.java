@@ -181,10 +181,22 @@ public final class UiHelper {
         return iv;
     }
 
+    /** Vertical inset wrapper so a compact pill keeps a full 48dp touch target. */
+    public static Drawable insetVertical(Activity act, Drawable d, int insetYDp) {
+        int y = dp(act, insetYDp);
+        return new android.graphics.drawable.InsetDrawable(d, 0, y, 0, y);
+    }
+
+    /** Violet accent darkened in light theme so icons keep WCAG contrast on white. */
+    static int violetAccent() {
+        return LIGHT ? Theme.mix(0xFFA78BFA, 0xFF000000, 0.34f) : 0xFFA78BFA;
+    }
+
     /** Icon inside a tinted rounded square, used at the start of list rows. */
     public static FrameLayout iconBadge(Activity act, int resId, int color) {
         FrameLayout f = new FrameLayout(act);
         f.setBackground(pillBg(act, alpha(color, 0.12f), 0, 12));
+        f.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         ImageView iv = icon(act, resId, color, 20);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(act, 20), dp(act, 20), Gravity.CENTER);
         f.addView(iv, lp);
@@ -194,13 +206,14 @@ public final class UiHelper {
         return f;
     }
 
-    /** Circular 44dp icon button. */
+    /** Circular 48dp icon button. */
     public static FrameLayout iconButton(Activity act, int resId, View.OnClickListener l) {
         FrameLayout f = new FrameLayout(act);
-        f.setBackground(ripple(act, glass(act, 22), 22));
-        f.addView(icon(act, resId, COL_TEXT, 20),
-            new FrameLayout.LayoutParams(dp(act, 20), dp(act, 20), Gravity.CENTER));
-        f.setLayoutParams(new LinearLayout.LayoutParams(dp(act, 44), dp(act, 44)));
+        f.setBackground(ripple(act, glass(act, 24), 24));
+        ImageView iv = icon(act, resId, COL_TEXT, 20);
+        iv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        f.addView(iv, new FrameLayout.LayoutParams(dp(act, 20), dp(act, 20), Gravity.CENTER));
+        f.setLayoutParams(new LinearLayout.LayoutParams(dp(act, 48), dp(act, 48)));
         f.setOnClickListener(l);
         f.setClickable(true);
         Motion.pressable(f, 0.90f);
@@ -282,7 +295,9 @@ public final class UiHelper {
         if (trailing != null) {
             row.addView(trailing);
         } else if (l != null) {
-            row.addView(icon(act, R.drawable.ui_chevron, COL_DIM, 18));
+            ImageView chev = icon(act, R.drawable.ui_chevron, COL_DIM, 18);
+            chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(chev);
         }
         if (l != null) {
             row.setBackground(ripple(act, null, 14));
@@ -299,18 +314,28 @@ public final class UiHelper {
     static View faqItem(Activity act, FaqData.Item item) {
         LinearLayout q = new LinearLayout(act);
         q.setOrientation(LinearLayout.VERTICAL);
+        q.setMinimumHeight(dp(act, 48));
         q.setPadding(0, dp(act, 13), 0, dp(act, 13));
         LinearLayout qrow = new LinearLayout(act);
         qrow.setGravity(Gravity.CENTER_VERTICAL);
         TextView qt = UiHelper.text(act, item.question, 14.5f, UiHelper.COL_TEXT, UiHelper.TF_MEDIUM);
         qrow.addView(qt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView plus = UiHelper.text(act, "+", 18, UiHelper.COL_PRIMARY, UiHelper.TF_BOLD);
+        plus.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         plus.setPadding(dp(act, 10), 0, 0, 0);
         qrow.addView(plus);
         q.addView(qrow);
         View answer = formatAnswer(act, item.answer);
         answer.setVisibility(View.GONE);
         q.addView(answer);
+        q.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.addAction(answer.getVisibility() == View.VISIBLE
+                    ? android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE
+                    : android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND);
+            }
+        });
         q.setBackground(ripple(act, null, 12));
         q.setOnClickListener(v -> {
             boolean show = answer.getVisibility() != View.VISIBLE;
@@ -406,7 +431,7 @@ public final class UiHelper {
         b.setGravity(Gravity.CENTER);
         b.setSingleLine(true);
         b.setEllipsize(TextUtils.TruncateAt.END);
-        b.setPadding(dp(act, 16), 0, dp(act, 16), 0);
+        b.setPadding(dp(act, 16), dp(act, 12), dp(act, 16), dp(act, 12));
         styleButton(act, b, primary);
         if (iconRes != 0) {
             Drawable d = act.getDrawable(iconRes).mutate();
@@ -417,7 +442,7 @@ public final class UiHelper {
         }
         centerWithIcon(b);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, dp(act, 52));
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         b.setLayoutParams(lp);
         b.setOnClickListener(l);
         Motion.pressable(b);
@@ -497,22 +522,37 @@ public final class UiHelper {
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             int topInset;
             int bottomInset;
+            int leftInset;
+            int rightInset;
+            int imeBottom = 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets sys = insets.getInsets(
                     WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 topInset = sys.top;
                 bottomInset = sys.bottom;
+                leftInset = sys.left;
+                rightInset = sys.right;
+                imeBottom = insets.getInsets(WindowInsets.Type.ime()).bottom;
             } else {
                 topInset = insets.getSystemWindowInsetTop();
                 bottomInset = insets.getSystemWindowInsetBottom();
+                leftInset = insets.getSystemWindowInsetLeft();
+                rightInset = insets.getSystemWindowInsetRight();
                 if (Build.VERSION.SDK_INT >= 28) {
                     DisplayCutout cutout = insets.getDisplayCutout();
                     if (cutout != null) {
                         topInset = Math.max(topInset, cutout.getSafeInsetTop());
+                        leftInset = Math.max(leftInset, cutout.getSafeInsetLeft());
+                        rightInset = Math.max(rightInset, cutout.getSafeInsetRight());
                     }
                 }
             }
-            v.setPadding(side, Math.max(topInset, dp(act, 24)) + extraTop, side, bottom + bottomInset);
+            int availW = act.getResources().getDisplayMetrics().widthPixels - leftInset - rightInset;
+            int maxW = dp(act, 600);
+            int extraSide = availW > maxW ? (availW - maxW) / 2 : 0;
+            int padBottom = Math.max(bottom + bottomInset, imeBottom > 0 ? imeBottom + dp(act, 16) : 0);
+            v.setPadding(side + leftInset + extraSide, Math.max(topInset, dp(act, 24)) + extraTop,
+                side + rightInset + extraSide, padBottom);
             return insets;
         });
         // Views added to a window that is already up aren't sent the insets unless they ask.

@@ -196,9 +196,14 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         nav.setBackdrop(pages);
         subpages.onScroll = nav::onScroll;
         nav.setOnSelect(this::showTab);
-        FrameLayout.LayoutParams np = new FrameLayout.LayoutParams(-1, dp(66), Gravity.BOTTOM);
-        np.leftMargin = dp(14);
-        np.rightMargin = dp(14);
+        int screenW = getResources().getDisplayMetrics().widthPixels;
+        FrameLayout.LayoutParams np = screenW > dp(520)
+            ? new FrameLayout.LayoutParams(dp(440), dp(66), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL)
+            : new FrameLayout.LayoutParams(-1, dp(66), Gravity.BOTTOM);
+        if (screenW <= dp(520)) {
+            np.leftMargin = dp(14);
+            np.rightMargin = dp(14);
+        }
         np.bottomMargin = dp(12);
         root.addView(nav, np);
         if ((Glass.X & 2) != 0) nav.setVisibility(View.GONE);
@@ -209,12 +214,13 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             new int[]{UiHelper.COL_BG, UiHelper.alpha(UiHelper.COL_BG, 0.85f), UiHelper.alpha(UiHelper.COL_BG, 0f)}));
         if ((Glass.X & 8) != 0) scrim.setVisibility(View.GONE);
         root.addView(scrim, new FrameLayout.LayoutParams(-1, dp(40), Gravity.TOP));
-        int[] last = {-1, -1};
+        int[] last = {-1, -1, -1};
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            int top, bottom;
+            int top, bottom, imeBottom = 0;
             if (android.os.Build.VERSION.SDK_INT >= 30) {
                 top = insets.getInsets(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.displayCutout()).top;
                 bottom = insets.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
+                imeBottom = insets.getInsets(android.view.WindowInsets.Type.ime()).bottom;
             } else {
                 top = insets.getSystemWindowInsetTop();
                 bottom = insets.getSystemWindowInsetBottom();
@@ -228,6 +234,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 // gesture nav: sit just above the handle; 3-button nav: clear the buttons
                 ((FrameLayout.LayoutParams) nav.getLayoutParams()).bottomMargin = bottom + dp(bottom > dp(30) ? 8 : 10);
                 nav.requestLayout();
+            }
+            int imeOpen = imeBottom > 0 ? 1 : 0;
+            if (imeOpen != last[2]) {
+                last[2] = imeOpen;
+                if ((Glass.X & 2) == 0) nav.setVisibility(imeOpen == 1 ? View.GONE : View.VISIBLE);
             }
             return insets;
         });
@@ -637,7 +648,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         actions.setPadding(0, dp(12), 0, 0);
         TextView now = actionChip(getString(R.string.upd_now), UiHelper.COL_PRIMARY, v2 -> openUpdate());
         now.setTextColor(UiHelper.COL_ON_PRIMARY);
-        now.setBackground(UiHelper.ripple(this, UiHelper.gradientBg(this, 99, UiHelper.COL_FILL, UiHelper.COL_FILL_2), 99));
+        now.setBackground(UiHelper.insetVertical(this, UiHelper.ripple(this, UiHelper.gradientBg(this, 99, UiHelper.COL_FILL, UiHelper.COL_FILL_2), 99), 7));
+        now.setPadding(dp(12), 0, dp(12), 0);
         actions.addView(now);
         actions.addView(actionChip(getString(R.string.upd_whats_new), UiHelper.COL_PRIMARY, v2 -> showUpdateSheet(v)));
         actions.addView(actionChip(getString(R.string.upd_later), UiHelper.COL_MUTED, v2 -> {
@@ -729,10 +741,13 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     private TextView actionChip(String label, int color, View.OnClickListener l) {
         TextView c = UiHelper.text(this, label, 13, color, UiHelper.TF_BOLD);
         c.setGravity(Gravity.CENTER);
+        c.setSingleLine(true);
+        c.setEllipsize(TextUtils.TruncateAt.END);
+        c.setMinWidth(dp(48));
+        c.setBackground(UiHelper.insetVertical(this, UiHelper.ripple(this, UiHelper.pillBg(this, 0, UiHelper.alpha(color, 0.4f), 99), 99), 7));
         c.setPadding(dp(12), 0, dp(12), 0);
-        c.setBackground(UiHelper.ripple(this, UiHelper.pillBg(this, 0, UiHelper.alpha(color, 0.4f), 99), 99));
         c.setOnClickListener(l);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
         lp.rightMargin = dp(8);
         c.setLayoutParams(lp);
         return c;
@@ -748,6 +763,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_launcher);
+        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(42), dp(42));
         lp.rightMargin = dp(12);
         bar.addView(logo, lp);
@@ -822,7 +838,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         test.setContentDescription(getString(R.string.tool_tester));
         LinearLayout.LayoutParams testLp = (LinearLayout.LayoutParams) test.getLayoutParams();
         testLp.rightMargin = 0;
-        testLp.bottomMargin = dp(10);
+        testLp.bottomMargin = dp(3);
         numRow.addView(test);
         checkButton = test;
         hero.addView(numRow);
@@ -949,7 +965,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
         Switch addSwitch = UiHelper.styledSwitch(this);
         addSwitch.setChecked(FpsApplier.isAutoAddGamesEnabled(this));
-        LinearLayout addRow = UiHelper.row(this, R.drawable.ui_gamepad, 0xFF818CF8,
+        LinearLayout addRow = UiHelper.row(this, R.drawable.ui_gamepad, UiHelper.COL_ACCENT_2,
             getString(R.string.set_add_title), getString(R.string.set_add_sub), addSwitch, null);
         addRow.setOnClickListener(v -> addSwitch.toggle());
         addRow.setBackground(UiHelper.ripple(this, null, 14));
@@ -1009,6 +1025,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             final int idx = i;
             TextView o = UiHelper.text(this, values[i], 13, UiHelper.COL_MUTED, UiHelper.TF_BOLD);
             o.setGravity(Gravity.CENTER);
+            o.setSingleLine(true);
+            o.setEllipsize(TextUtils.TruncateAt.END);
             o.setTag(i);
             o.setAlpha(enabled ? 1f : 0.45f);
             o.setOnClickListener(v -> {
@@ -1017,7 +1035,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 onPick.pick(idx);
                 styleOptions(opts, idx);
             });
-            seg.addView(o, new LinearLayout.LayoutParams(0, dp(36), 1f));
+            seg.addView(o, new LinearLayout.LayoutParams(0, dp(44), 1f));
             opts.add(o);
         }
         styleOptions(opts, selected);
@@ -1041,7 +1059,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         body.setPadding(0, dp(10), 0, dp(4));
         body.setVisibility(View.GONE);
         TextView more = UiHelper.text(this, getString(R.string.how_it_works), 12.5f, UiHelper.COL_PRIMARY, UiHelper.TF_MEDIUM);
-        more.setPadding(dp(2), dp(10), 0, dp(12));
+        more.setGravity(Gravity.CENTER_VERTICAL);
+        more.setMinHeight(dp(48));
+        more.setPadding(dp(4), 0, dp(8), 0);
+        more.setBackground(UiHelper.ripple(this, null, 10));
         more.setOnClickListener(v -> { Motion.expand(body, true); more.setVisibility(View.GONE); });
         c.addView(body);
         c.addView(more);
@@ -1113,7 +1134,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         opts.addView(optionRow(R.drawable.ui_display, UiHelper.COL_MUTED, getString(R.string.overlay_snap),
             getString(R.string.overlay_snap_sub), OverlayService.snap(this), true, OverlayService.K_SNAP, holder));
         opts.addView(UiHelper.divider(this, 58));
-        opts.addView(optionRow(R.drawable.ui_gamepad, 0xFF818CF8, getString(R.string.overlay_auto),
+        opts.addView(optionRow(R.drawable.ui_gamepad, UiHelper.COL_ACCENT_2, getString(R.string.overlay_auto),
             getString(OverlayService.canSeeForeground(this) ? R.string.overlay_auto_sub : R.string.overlay_auto_sub_noadb),
             OverlayService.autoGames(this), OverlayService.canSeeForeground(this), OverlayService.K_AUTO, holder));
         opts.addView(UiHelper.divider(this, 58));
@@ -1205,9 +1226,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         LinearLayout search = new LinearLayout(this);
         search.setGravity(Gravity.CENTER_VERTICAL);
         search.setBackground(UiHelper.glass(this, 18));
-        search.setPadding(dp(16), 0, dp(12), 0);
+        search.setPadding(dp(16), 0, dp(4), 0);
         search.setLayoutParams(UiHelper.matchWrap(this, 12));
-        search.addView(UiHelper.icon(this, R.drawable.ui_search, UiHelper.COL_DIM, 18));
+        ImageView searchIcon = UiHelper.icon(this, R.drawable.ui_search, UiHelper.COL_DIM, 18);
+        searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        search.addView(searchIcon);
         EditText box = new EditText(this);
         box.setHint(getString(R.string.search_hint));
         box.setHintTextColor(UiHelper.COL_DIM);
@@ -1216,10 +1239,21 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         box.setSingleLine(true);
         box.setBackground(null);
         box.setPadding(dp(12), dp(14), 0, dp(14));
+        ImageView clearBtn = UiHelper.icon(this, R.drawable.ui_close, UiHelper.COL_MUTED, 18);
+        clearBtn.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+        clearBtn.setPadding(dp(15), dp(15), dp(15), dp(15));
+        clearBtn.setBackground(UiHelper.ripple(this, null, 24));
+        clearBtn.setContentDescription(getString(R.string.dlg_close));
+        clearBtn.setVisibility(View.GONE);
+        clearBtn.setOnClickListener(v -> {
+            Motion.tick(v);
+            box.setText("");
+        });
         box.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
                 query = s.toString().trim().toLowerCase(Locale.ROOT);
+                Motion.morphVisibility(clearBtn, s.length() > 0);
                 holdAppsAtTop();
                 refreshList();
             }
@@ -1237,17 +1271,18 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         });
         appSearch = box;
         search.addView(box, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        search.addView(clearBtn);
         sec.addView(search);
 
         // Filter chips
         LinearLayout chips = new LinearLayout(this);
-        chips.setLayoutParams(UiHelper.matchWrap(this, 12));
+        chips.setLayoutParams(UiHelper.matchWrap(this, 6));
         String[] names = {getString(R.string.filter_all), getString(R.string.filter_selected), getString(R.string.filter_games)};
         for (int i = 0; i < 3; i++) {
             final int f = i;
             TextView c = UiHelper.text(this, names[i], 13, UiHelper.COL_MUTED, UiHelper.TF_MEDIUM);
             c.setGravity(Gravity.CENTER);
-            c.setPadding(dp(14), 0, dp(14), 0);
+            c.setMinWidth(dp(48));
             c.setOnClickListener(v -> {
                 filter = f;
                 updateFilterChips();
@@ -1256,27 +1291,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             });
             Motion.pressable(c, 0.93f);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
             lp.rightMargin = dp(8);
             chips.addView(c, lp);
             filterChips[i] = c;
         }
         sec.addView(chips);
-
-        // Short reminder that each game keeps its own limit (details are in the FAQ)
-        LinearLayout note = new LinearLayout(this);
-        note.setGravity(Gravity.CENTER_VERTICAL);
-        note.setBackground(UiHelper.pillBg(this, UiHelper.alpha(UiHelper.COL_WARN, 0.07f),
-            UiHelper.alpha(UiHelper.COL_WARN, 0.3f), 14));
-        note.setPadding(dp(12), dp(10), dp(12), dp(10));
-        note.setLayoutParams(UiHelper.matchWrap(this, 12));
-        ImageView ni = UiHelper.icon(this, R.drawable.ui_info, UiHelper.COL_WARN, 16);
-        ((LinearLayout.LayoutParams) ni.getLayoutParams()).rightMargin = dp(10);
-        note.addView(ni);
-        TextView nt = UiHelper.text(this, getString(R.string.limit_note_short), 12.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
-        nt.setLineSpacing(dp(2), 1f);
-        note.addView(nt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        // 4.x showed a limit note and the FAQ here; the tags explain limits and the FAQ lives in About.
 
         listCard = UiHelper.card(this);
         listCard.setPadding(dp(14), dp(4), dp(14), dp(4));
@@ -1285,12 +1305,6 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         emptyText.setPadding(0, dp(28), 0, dp(28));
         listCard.addView(emptyText, UiHelper.matchWrap(this, 0));
         sec.addView(listCard);
-
-        TextView hint = UiHelper.text(this,
-            getString(R.string.tip_keep_running),
-            12, UiHelper.COL_DIM, UiHelper.TF_REGULAR);
-        hint.setLineSpacing(dp(3), 1f);
-        hint.setPadding(dp(6), dp(16), dp(6), 0);
         updateFilterChips();
         return sec;
     }
@@ -1372,10 +1386,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             TextView c = filterChips[i];
             boolean on = i == filter;
             c.setText(allApps.isEmpty() ? names[i] : names[i] + "  " + counts[i]);
+            c.setSelected(on);
             c.setTextColor(on ? UiHelper.COL_PRIMARY : UiHelper.COL_MUTED);
-            c.setBackground(UiHelper.ripple(this, UiHelper.pillBg(this,
+            c.setBackground(UiHelper.insetVertical(this, UiHelper.ripple(this, UiHelper.pillBg(this,
                 on ? UiHelper.alpha(UiHelper.COL_PRIMARY, 0.14f) : UiHelper.COL_SURFACE,
-                on ? UiHelper.alpha(UiHelper.COL_PRIMARY, 0.45f) : UiHelper.COL_OUTLINE, 99), 99));
+                on ? UiHelper.alpha(UiHelper.COL_PRIMARY, 0.45f) : UiHelper.COL_OUTLINE, 99), 99), 6));
+            c.setPadding(dp(14), 0, dp(14), 0);
         }
         selectedCountText.setText(getString(R.string.apps_selected, selected));
     }
@@ -1526,6 +1542,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
         ImageView iv = new ImageView(this);
         iv.setImageDrawable(e.icon);
+        iv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(42), dp(42));
         ip.rightMargin = dp(14);
         row.addView(iv, ip);
@@ -1556,11 +1573,20 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         row.addView(settings);
 
         FrameLayout check = new FrameLayout(this);
+        check.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         ImageView tick = UiHelper.icon(this, R.drawable.ui_check, UiHelper.COL_ON_PRIMARY, 16);
         check.addView(tick, new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER));
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(dp(26), dp(26));
         cp.leftMargin = dp(12);
         row.addView(check, cp);
+
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setCheckable(true);
+                info.setChecked(selectedPackages.contains(e.packageName));
+            }
+        });
 
         e.row = row;
         e.check = check;
@@ -1686,6 +1712,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             TextView o = UiHelper.text(this, label, 13.5f, UiHelper.COL_MUTED, UiHelper.TF_BOLD);
             o.setGravity(Gravity.CENTER);
             o.setSingleLine(true);
+            o.setEllipsize(TextUtils.TruncateAt.END);
             o.setTag(val);
             o.setOnClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -1699,7 +1726,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 appendLog(e.packageName + " rate " + (val == 0 ? "default" : val + "Hz"));
                 if (selectedPackages.contains(e.packageName)) applyNow(false, "Game rate");
             });
-            line.addView(o, new LinearLayout.LayoutParams(0, dp(40), val == 0 ? 1.9f : 1f));
+            line.addView(o, new LinearLayout.LayoutParams(0, dp(44), val == 0 ? 1.9f : 1f));
             if (val == 0 && rates.length > 4) {   // a 165 / 185 Hz screen: the default gets its own line
                 line = new LinearLayout(this);
                 seg.addView(line);
@@ -1733,6 +1760,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     void styleOptions(List<TextView> opts, int selected) {
         for (TextView o : opts) {
             boolean on = (Integer) o.getTag() == selected;
+            o.setSelected(on);
             o.setTextColor(on ? UiHelper.COL_ON_PRIMARY : UiHelper.COL_MUTED);
             o.setBackground(on ? UiHelper.gradientBg(this, 12, UiHelper.COL_FILL, UiHelper.COL_FILL_2)
                 : UiHelper.ripple(this, null, 12));
@@ -1750,7 +1778,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         }
         String[] labels = new String[candidates.size()];
         for (int i = 0; i < labels.length; i++) labels[i] = candidates.get(i).label;
-        new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        new android.app.AlertDialog.Builder(this, UiHelper.LIGHT ? android.R.style.Theme_Material_Light_Dialog_Alert
+            : android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(R.string.check_game_help)
             .setItems(labels, (dialog, index) -> showGameCheck(candidates.get(index)))
             .setNegativeButton(R.string.check_browse_apps, (dialog, which) -> openApps())
@@ -1911,6 +1940,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
     private void styleCheck(AppEntry e, boolean animate) {
         boolean on = selectedPackages.contains(e.packageName);
+        if (e.row != null) e.row.setSelected(on);
         if (animate) Motion.morphVisibility(e.settings, e.isGame || on);
         else e.settings.setVisibility(e.isGame || on ? View.VISIBLE : View.GONE);
         GradientDrawable d;

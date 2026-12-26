@@ -117,10 +117,8 @@ final class Subpages {
             LinearLayout col = new LinearLayout(a);
             col.setOrientation(LinearLayout.VERTICAL);
             View back = UiHelper.iconButton(a, R.drawable.ui_back, v -> h.dismiss());
-            back.setBackground(UiHelper.ripple(a, UiHelper.glass(a, 22), 22));
             back.setContentDescription(a.getString(R.string.back));
-            Motion.pressable(back, 0.9f);
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(44), dp(44));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(48), dp(48));
             bp.bottomMargin = dp(10);
             col.addView(back, bp);
             if (h.content.getParent() != null) ((ViewGroup) h.content.getParent()).removeView(h.content);

@@ -136,6 +136,7 @@ final class GlassNavBar extends FrameLayout {
             t.setTextSize(10.5f);
             t.setTypeface(UiHelper.TF_MEDIUM);
             t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
             t.setIncludeFontPadding(false);
             t.setPadding(0, dp(4), 0, 0);
             t.setGravity(Gravity.CENTER);

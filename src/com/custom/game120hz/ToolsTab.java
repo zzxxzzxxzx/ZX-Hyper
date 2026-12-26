@@ -54,7 +54,7 @@ final class ToolsTab {
         shellCard = new LinearLayout(a);
         shellCard.setGravity(Gravity.CENTER_VERTICAL);
         shellCard.setMinimumHeight(dp(52));
-        shellCard.setPadding(dp(14), dp(8), dp(10), dp(8));
+        shellCard.setPadding(dp(14), dp(2), dp(10), dp(2));
         root.addView(shellCard, UiHelper.matchWrap(a, 6));
         bindShellCard();
         Shell.addListener(onShell);
@@ -85,7 +85,7 @@ final class ToolsTab {
                 buildTweaks(box);
                 Tabs.sheet(a, s(R.string.tools_sec_adb), box);
             }),
-            link(R.drawable.ui_layers, 0xFFA78BFA, R.string.flags_title, v -> showFlags()),
+            link(R.drawable.ui_layers, UiHelper.violetAccent(), R.string.flags_title, v -> showFlags()),
             link(R.drawable.ui_search, UiHelper.COL_ACCENT_2, R.string.explorer_title_short, v -> showExplorer()),
             link(R.drawable.ui_activity, UiHelper.COL_WARN, R.string.tools_sec_check, v -> showCheckSheet())));
 
@@ -244,8 +244,8 @@ final class ToolsTab {
         t.setLineSpacing(UiHelper.dp(a, 2), 1f);
         box.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView copy = UiHelper.icon(a, R.drawable.ui_copy, 0xFFB6C2D4, 18);
-        copy.setLayoutParams(new LinearLayout.LayoutParams(UiHelper.dp(a, 40), UiHelper.dp(a, 40)));
-        copy.setPadding(UiHelper.dp(a, 11), UiHelper.dp(a, 11), UiHelper.dp(a, 11), UiHelper.dp(a, 11));
+        copy.setLayoutParams(new LinearLayout.LayoutParams(UiHelper.dp(a, 48), UiHelper.dp(a, 48)));
+        copy.setPadding(UiHelper.dp(a, 15), UiHelper.dp(a, 15), UiHelper.dp(a, 15), UiHelper.dp(a, 15));
         copy.setBackground(UiHelper.ripple(a, null, 99));
         copy.setContentDescription(a.getString(R.string.adb_copy));
         copy.setOnClickListener(v -> Tabs.copy(a, cmd));
@@ -326,17 +326,35 @@ final class ToolsTab {
         b.setPadding(0, dp(6), 0, dp(10));
         b.setLineSpacing(dp(2), 1f);
         c.addView(b);
+        LinearLayout search = new LinearLayout(a);
+        search.setGravity(Gravity.CENTER_VERTICAL);
+        search.setBackground(UiHelper.glass(a, 24));
+        search.setPadding(dp(16), 0, dp(4), 0);
+        ImageView sIcon = UiHelper.icon(a, R.drawable.ui_search, UiHelper.COL_MUTED, 18);
+        sIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        search.addView(sIcon);
         EditText q = new EditText(a);
         q.setHint(s(R.string.search_hint));
         q.setHintTextColor(UiHelper.COL_DIM);
         q.setTextColor(UiHelper.COL_TEXT);
+        q.setTextSize(14.5f);
         q.setSingleLine(true);
-        q.setBackground(UiHelper.glass(a, 16));
-        q.setPadding(dp(14), dp(10), dp(14), dp(10));
-        c.addView(q, UiHelper.matchWrap(a, 0));
-        LinearLayout list = new LinearLayout(a);
-        list.setOrientation(LinearLayout.VERTICAL);
-        c.addView(list, UiHelper.matchWrap(a, 8));
+        q.setMinHeight(dp(48));
+        q.setBackground(null);
+        q.setPadding(dp(10), dp(12), 0, dp(12));
+        ImageView clear = UiHelper.icon(a, R.drawable.ui_close, UiHelper.COL_MUTED, 18);
+        clear.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+        clear.setPadding(dp(15), dp(15), dp(15), dp(15));
+        clear.setBackground(UiHelper.ripple(a, null, 24));
+        clear.setContentDescription(s(R.string.dlg_close));
+        clear.setVisibility(View.GONE);
+        clear.setOnClickListener(v -> { Motion.tick(v); q.setText(""); });
+        search.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        search.addView(clear);
+        c.addView(search, UiHelper.matchWrap(a, 0));
+        LinearLayout list = UiHelper.card(a);
+        list.setPadding(dp(12), dp(4), dp(12), dp(4));
+        c.addView(list, UiHelper.matchWrap(a, 10));
         List<ActivityInfo> acts = Catalog.exportedActivities(a);
         android.content.SharedPreferences fp = a.getSharedPreferences("hyper120_explorer", Activity.MODE_PRIVATE);
         final Runnable[] fillRef = new Runnable[1];
@@ -354,6 +372,7 @@ final class ToolsTab {
                 String comp = ai.packageName + "/" + ai.name;
                 String name = ai.name.startsWith(ai.packageName) ? ai.name.substring(ai.packageName.length()) : ai.name;
                 if (!f.isEmpty() && !ai.name.toLowerCase(Locale.ROOT).contains(f)) continue;
+                if (shown > 0) list.addView(UiHelper.divider(a, 0));
                 if (shown++ >= 80) break;
                 boolean fav = favs.contains(comp);
                 LinearLayout row = new LinearLayout(a);
@@ -368,11 +387,9 @@ final class ToolsTab {
                 p.setPadding(0, dp(3), 0, 0);
                 col.addView(p);
                 row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                ImageView star = UiHelper.icon(a, R.drawable.ui_star, fav ? UiHelper.COL_WARN : UiHelper.COL_DIM, 18);
-                star.setLayoutParams(new LinearLayout.LayoutParams(dp(42), dp(42)));
-                star.setPadding(dp(12), dp(12), dp(12), dp(12));
-                star.setBackground(UiHelper.ripple(a, null, 99));
-                star.setContentDescription(s(R.string.explorer_fav));
+                HiddenPage.Star star = new HiddenPage.Star(a);
+                star.setChecked(fav);
+                star.setContentDescription(s(R.string.hidden_fav_cd, name));
                 star.setOnClickListener(v -> {
                     java.util.Set<String> n = new java.util.HashSet<>(fp.getStringSet("favs", new java.util.HashSet<>()));
                     if (!n.remove(comp)) n.add(comp);
@@ -380,7 +397,7 @@ final class ToolsTab {
                     Motion.tick(v);
                     fillRef[0].run();
                 });
-                row.addView(star);
+                row.addView(star, new LinearLayout.LayoutParams(dp(48), dp(48)));
                 row.setOnClickListener(v -> {
                     if (!Catalog.launch(a, ai)) Toast.makeText(a, s(R.string.hidden_blocked), Toast.LENGTH_SHORT).show();
                 });
@@ -398,14 +415,18 @@ final class ToolsTab {
             }
             if (shown == 0) {
                 TextView e = UiHelper.text(a, s(R.string.no_match), 13, UiHelper.COL_DIM, UiHelper.TF_REGULAR);
-                e.setPadding(dp(4), dp(14), 0, dp(14));
+                e.setGravity(Gravity.CENTER);
+                e.setPadding(dp(4), dp(20), dp(4), dp(20));
                 list.addView(e);
             }
         };
         fillRef[0] = fill;
         q.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence x, int i, int j, int k) {}
-            @Override public void onTextChanged(CharSequence x, int i, int j, int k) { fill.run(); }
+            @Override public void onTextChanged(CharSequence x, int i, int j, int k) {
+                Motion.morphVisibility(clear, x.length() > 0);
+                fill.run();
+            }
             @Override public void afterTextChanged(Editable e) {}
         });
         fill.run();
@@ -482,9 +503,12 @@ final class ToolsTab {
             TextView o = UiHelper.text(a, s(names[i]), 12, on ? UiHelper.COL_ON_PRIMARY : UiHelper.COL_MUTED, UiHelper.TF_BOLD);
             o.setGravity(Gravity.CENTER);
             o.setSingleLine(true);
+            o.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            o.setPadding(dp(4), 0, dp(4), 0);
+            o.setSelected(on);
             o.setBackground(on ? UiHelper.gradientBg(a, 12, UiHelper.COL_FILL, UiHelper.COL_FILL_2) : UiHelper.ripple(a, null, 12));
             o.setOnClickListener(v -> { h[0].dismiss(); renderDebloater(pkgs, t, haveStatus); });
-            seg.addView(o, new LinearLayout.LayoutParams(0, dp(36), 1f));
+            seg.addView(o, new LinearLayout.LayoutParams(0, dp(44), 1f));
         }
         c.addView(seg, UiHelper.matchWrap(a, 0));
 
@@ -536,7 +560,7 @@ final class ToolsTab {
         note.setPadding(0, dp(5), 0, 0);
         row.addView(note);
         LinearLayout act = new LinearLayout(a);
-        act.setPadding(0, dp(10), 0, 0);
+        act.setPadding(0, dp(4), 0, 0);
         Runnable refresh = () -> { h[0].dismiss(); showDebloater(p.state == Debloat.REMOVED || p.state == Debloat.DISABLED ? "removed" : p.tier); };
         if (p.state == Debloat.DISABLED || p.state == Debloat.REMOVED) {
             act.addView(Tabs.smallButton(a, s(R.string.debloat_restore), UiHelper.COL_TEAL, true,
@@ -589,6 +613,7 @@ final class ToolsTab {
         LinearLayout c = new LinearLayout(a);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(UiHelper.pillBg(a, UiHelper.alpha(UiHelper.COL_ERROR, 0.06f), 0, 20));
+        c.setPadding(dp(14), dp(14), dp(14), dp(14));
         TextView t = UiHelper.text(a, s(R.string.debloat_danger_title), 19, UiHelper.COL_ERROR, UiHelper.TF_BOLD);
         c.addView(t);
         TextView b = UiHelper.text(a, s(R.string.debloat_danger_body, p.name, p.note), 13.5f, UiHelper.COL_TEXT, UiHelper.TF_REGULAR);
@@ -631,7 +656,7 @@ final class ToolsTab {
                         s(R.string.tweak_anim_sub), null, null);
                     card.addView(r);
                     animRow = new LinearLayout(a);
-                    animRow.setPadding(dp(58), 0, 0, dp(12));
+                    animRow.setPadding(dp(58), 0, 0, dp(6));
                     card.addView(animRow);
                 }
                 String scale = t.key.equals("anim05") ? "0.5x" : t.key.equals("anim075") ? "0.75x" : "1.0x";
@@ -644,7 +669,7 @@ final class ToolsTab {
             card.addView(tweakRow(t));
         }
         card.addView(UiHelper.divider(a, 58));
-        card.addView(UiHelper.row(a, R.drawable.ui_layers, 0xFFA78BFA, s(R.string.flags_title), s(R.string.flags_sub), null,
+        card.addView(UiHelper.row(a, R.drawable.ui_layers, UiHelper.violetAccent(), s(R.string.flags_title), s(R.string.flags_sub), null,
             v -> showFlags()));
         root.addView(card);
     }
@@ -656,7 +681,7 @@ final class ToolsTab {
         int color = t.danger ? UiHelper.COL_WARN : t.kind.equals("read") ? UiHelper.COL_MUTED : UiHelper.COL_TEAL;
         box.addView(UiHelper.row(a, icon, color, t.title, t.desc, null, null));
         LinearLayout act = new LinearLayout(a);
-        act.setPadding(dp(58), 0, 0, dp(12));
+        act.setPadding(dp(58), 0, 0, dp(6));
         boolean output = t.kind.equals("read") || t.kind.equals("long");
         if (t.kind.equals("pick")) {
             act.addView(Tabs.smallButton(a, s(R.string.tweak_pick_game), UiHelper.COL_PRIMARY, true, v -> pickGame(t)));
@@ -1118,9 +1143,10 @@ final class ToolsTab {
             track.setColor(UiHelper.alpha(UiHelper.COL_TEXT, 0.08f));
             arc.setColor(UiHelper.alpha(UiHelper.COL_PRIMARY, 0.55f));
             dot.setColor(Theme.mix(UiHelper.COL_PRIMARY, 0xFFFFFFFF, 0.55f));
-            big.setTextSize(52 * d); big.setTypeface(UiHelper.TF_DISPLAY); big.setColor(UiHelper.COL_TEXT); big.setTextAlign(Paint.Align.CENTER);
-            small.setTextSize(14 * d); small.setTypeface(UiHelper.TF_BOLD); small.setColor(UiHelper.COL_MUTED); small.setTextAlign(Paint.Align.LEFT);
-            lbl.setTextSize(13 * d); lbl.setTypeface(UiHelper.TF_BOLD); lbl.setColor(UiHelper.COL_PRIMARY); lbl.setTextAlign(Paint.Align.CENTER);
+            float sp = Math.min(c.getResources().getDisplayMetrics().scaledDensity, d * 1.25f);
+            big.setTextSize(52 * sp); big.setTypeface(UiHelper.TF_DISPLAY); big.setColor(UiHelper.COL_TEXT); big.setTextAlign(Paint.Align.CENTER);
+            small.setTextSize(14 * sp); small.setTypeface(UiHelper.TF_BOLD); small.setColor(UiHelper.COL_MUTED); small.setTextAlign(Paint.Align.LEFT);
+            lbl.setTextSize(13 * sp); lbl.setTypeface(UiHelper.TF_BOLD); lbl.setColor(UiHelper.COL_PRIMARY); lbl.setTextAlign(Paint.Align.CENTER);
         }
 
         /** A new rate is being measured. */

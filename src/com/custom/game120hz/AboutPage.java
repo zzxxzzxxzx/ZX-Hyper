@@ -54,6 +54,7 @@ final class AboutPage {
         hero.setPadding(dp(4), dp(4), dp(4), dp(4));
         ImageView icon = new ImageView(a);
         icon.setImageResource(Plus.iconPreview(a));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         Motion.pressable(icon, 0.92f);
         hero.addView(icon, new LinearLayout.LayoutParams(dp(60), dp(60)));
         LinearLayout hc = new LinearLayout(a);
@@ -94,10 +95,10 @@ final class AboutPage {
         LinearLayout row = new LinearLayout(a);
         row.setLayoutParams(UiHelper.matchWrap(a, 16));
         Object[][] items = {
-            {R.drawable.ui_code, "GitHub", UiHelper.GITHUB_REPO_URL, 0xFFA5B4FC},
+            {R.drawable.ui_code, "GitHub", UiHelper.GITHUB_REPO_URL, UiHelper.COL_ACCENT_2},
             {R.drawable.ui_display, a.getString(R.string.about_website), RELEASES_URL, UiHelper.COL_PRIMARY},
             {R.drawable.ui_star, "Changelog", CHANGELOG_URL, UiHelper.COL_TEAL},
-            {R.drawable.ui_flag, "Issues", ISSUES_URL, 0xFFF59E0B},
+            {R.drawable.ui_flag, "Issues", ISSUES_URL, UiHelper.COL_WARN},
         };
         for (int i = 0; i < items.length; i++) {
             final String url = (String) items[i][2];
@@ -108,8 +109,9 @@ final class AboutPage {
             b.setBackground(UiHelper.ripple(a, UiHelper.glass(a, 18), 18));
             b.addView(UiHelper.icon(a, (Integer) items[i][0], (Integer) items[i][3], 22));
             TextView t = UiHelper.text(a, (String) items[i][1], 12, UiHelper.COL_TEXT, UiHelper.TF_MEDIUM);
-            t.setPadding(0, dp(6), 0, 0);
+            t.setPadding(dp(4), dp(6), dp(4), 0);
             t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
             t.setGravity(Gravity.CENTER);
             b.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             b.setOnClickListener(v -> UiHelper.openUrl(a, url));
@@ -212,7 +214,10 @@ final class AboutPage {
             faq.addView(UiHelper.faqItem(a, qa.get(i)));
         }
         TextView more = UiHelper.text(a, a.getString(R.string.faq_more), 13, UiHelper.COL_PRIMARY, UiHelper.TF_MEDIUM);
-        more.setPadding(0, dp(12), 0, dp(6));
+        more.setGravity(Gravity.CENTER_VERTICAL);
+        more.setMinHeight(dp(48));
+        more.setPadding(dp(4), 0, dp(4), 0);
+        more.setBackground(UiHelper.ripple(a, null, 10));
         more.setOnClickListener(v -> UiHelper.openUrl(a, SITE_URL + "#readme"));
         faq.addView(more);
         if (Plus.STORE) return faq;   // Play shows the honesty line under the tiers
@@ -378,6 +383,7 @@ final class AboutPage {
     private View sectionLabel(String s) {
         TextView t = UiHelper.overline(a, s, UiHelper.COL_DIM);
         t.setPadding(dp(6), dp(18), 0, 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return t;
     }
 

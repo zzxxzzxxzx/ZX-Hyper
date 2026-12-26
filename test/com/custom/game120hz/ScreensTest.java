@@ -173,9 +173,16 @@ public class ScreensTest {
     }
 
     @Test public void supportBannerPlaces() {
-        String sub = h.getString(Plus.BANNER[1]);
         View decor = h.getWindow().getDecorView();
-        TextView banner = find(decor, sub), list = find(decor, h.getString(R.string.games_apps));
+        TextView list = find(decor, h.getString(R.string.games_apps));
+        assertNotNull(list);
+        if (Plus.banner(h) == null) {
+            assertNull(find(decor, h.getString(R.string.about_coffee)));
+            assertNull(find(decor, h.getString(R.string.beta_title)));
+            return;
+        }
+        String sub = h.getString(Plus.BANNER[1]);
+        TextView banner = find(decor, sub);
         assertNotNull(banner);
         int[] a = new int[2], b = new int[2];
         banner.getLocationInWindow(a);

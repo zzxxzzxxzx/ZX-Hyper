@@ -88,8 +88,7 @@ final class HiddenPage {
 
         View top = topPanel(usable);
         if (top != null) box.addView(top, UiHelper.matchWrap(a, 8));
-        search = searchField();
-        box.addView(search, UiHelper.matchWrap(a, 12));
+        box.addView(searchRow(), UiHelper.matchWrap(a, 12));
 
         body = column();
         for (int i = 0; i < GOALS.length; i++) {
@@ -175,6 +174,34 @@ final class HiddenPage {
 
     // ---------------------------------------------------------------- search and chips
 
+    private View searchRow() {
+        LinearLayout box = new LinearLayout(a);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(UiHelper.glass(a, 24));
+        box.setPadding(dp(16), 0, dp(4), 0);
+        ImageView icon = UiHelper.icon(a, R.drawable.ui_search, UiHelper.COL_MUTED, 18);
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        box.addView(icon);
+        search = searchField();
+        ImageView clear = UiHelper.icon(a, R.drawable.ui_close, UiHelper.COL_MUTED, 18);
+        clear.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+        clear.setPadding(dp(15), dp(15), dp(15), dp(15));
+        clear.setBackground(UiHelper.ripple(a, null, 24));
+        clear.setContentDescription(a.getString(R.string.dlg_close));
+        clear.setVisibility(View.GONE);
+        clear.setOnClickListener(v -> { Motion.tick(v); search.setText(""); });
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence x, int i, int j, int k) {}
+            @Override public void onTextChanged(CharSequence x, int i, int j, int k) {
+                Motion.morphVisibility(clear, x.length() > 0);
+            }
+            @Override public void afterTextChanged(Editable e) {}
+        });
+        box.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        box.addView(clear);
+        return box;
+    }
+
     private EditText searchField() {
         EditText q = new EditText(a);
         q.setTag("hidden_search");
@@ -186,13 +213,8 @@ final class HiddenPage {
         q.setInputType(InputType.TYPE_CLASS_TEXT);
         q.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         q.setMinHeight(dp(48));
-        q.setBackground(UiHelper.glass(a, 24));
-        q.setPadding(dp(16), 0, dp(16), 0);
-        android.graphics.drawable.Drawable d = a.getDrawable(R.drawable.ui_search).mutate();
-        d.setTint(UiHelper.COL_MUTED);
-        d.setBounds(0, 0, dp(18), dp(18));
-        q.setCompoundDrawablesRelative(d, null, null, null);
-        q.setCompoundDrawablePadding(dp(10));
+        q.setBackground(null);
+        q.setPadding(dp(10), 0, dp(4), 0);
         q.setOnEditorActionListener((v, action, e) -> { hideKeyboard(); return true; });
         q.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence x, int i, int j, int k) {}
@@ -234,7 +256,7 @@ final class HiddenPage {
             else filter();
         });
         Motion.pressable(c, 0.95f);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(44));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(48));
         lp.rightMargin = dp(8);
         row.addView(c, lp);
         chips.add(c);
@@ -247,7 +269,7 @@ final class HiddenPage {
         c.setTextColor(on ? UiHelper.COL_ON_PRIMARY : UiHelper.COL_MUTED);
         c.setBackground(new InsetDrawable(UiHelper.ripple(a, on ? UiHelper.pillBg(a, UiHelper.COL_FILL, 0, 99)
             : UiHelper.pillBg(a, UiHelper.alpha(color, 0.06f), UiHelper.alpha(UiHelper.COL_MUTED, 0.28f), 99), 99),
-            0, dp(4), 0, dp(4)));
+            0, dp(6), 0, dp(6)));
         c.setPadding(dp(15), 0, dp(15), 0);   // after the background: InsetDrawable brings its own
     }
 
@@ -364,7 +386,7 @@ final class HiddenPage {
         star.setContentDescription(a.getString(R.string.hidden_fav_cd, s.title));
         star.setChecked(favs.contains(s.key));
         star.setOnClickListener(v -> toggle(s.key, star));
-        row.addView(star, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        row.addView(star, new LinearLayout.LayoutParams(dp(48), dp(48)));
         row.setOnClickListener(v -> openSetting(s));
         Motion.pressable(row, 0.98f);
         return row;
@@ -380,7 +402,7 @@ final class HiddenPage {
 
         Star(Context c) {
             super(c);
-            int p = Math.round(13 * c.getResources().getDisplayMetrics().density);
+            int p = Math.round(14 * c.getResources().getDisplayMetrics().density);
             setPadding(p, p, p, p);
             setBackground(UiHelper.ripple((Activity) c, null, 99));
             setClickable(true);

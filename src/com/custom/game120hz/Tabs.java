@@ -21,6 +21,7 @@ final class Tabs {
         c.setPadding(UiHelper.dp(a, 4), UiHelper.dp(a, 4), 0, UiHelper.dp(a, 6));
         TextView t = UiHelper.text(a, title, 30, UiHelper.COL_TEXT, UiHelper.TF_BOLD);
         t.setLetterSpacing(-0.01f);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         c.addView(t);
         if (sub != null) {
             TextView s = UiHelper.text(a, sub, 13.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
@@ -34,6 +35,7 @@ final class Tabs {
     static TextView section(Activity a, String s) {
         TextView t = UiHelper.overline(a, s, UiHelper.COL_DIM);
         t.setPadding(UiHelper.dp(a, 6), UiHelper.dp(a, 22), 0, 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return t;
     }
 
@@ -121,12 +123,14 @@ final class Tabs {
         TextView b = UiHelper.text(a, label, 12.5f, filled ? UiHelper.COL_ON_PRIMARY : color, UiHelper.TF_BOLD);
         b.setGravity(Gravity.CENTER);
         b.setSingleLine(true);
+        b.setEllipsize(TextUtils.TruncateAt.END);
+        b.setMinWidth(UiHelper.dp(a, 48));
+        b.setBackground(UiHelper.insetVertical(a, UiHelper.ripple(a, filled ? UiHelper.gradientBg(a, 99, color == UiHelper.COL_PRIMARY ? UiHelper.COL_FILL : color, UiHelper.COL_FILL_2)
+            : UiHelper.pillBg(a, UiHelper.alpha(color, 0.08f), UiHelper.alpha(color, 0.4f), 99), 99), 7));
         b.setPadding(UiHelper.dp(a, 12), 0, UiHelper.dp(a, 12), 0);
-        b.setBackground(UiHelper.ripple(a, filled ? UiHelper.gradientBg(a, 99, color == UiHelper.COL_PRIMARY ? UiHelper.COL_FILL : color, UiHelper.COL_FILL_2)
-            : UiHelper.pillBg(a, UiHelper.alpha(color, 0.08f), UiHelper.alpha(color, 0.4f), 99), 99));
         b.setOnClickListener(l);
         Motion.pressable(b);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UiHelper.dp(a, 34));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UiHelper.dp(a, 48));
         lp.rightMargin = UiHelper.dp(a, 8);
         b.setLayoutParams(lp);
         return b;
@@ -144,6 +148,7 @@ final class Tabs {
         top.setGravity(Gravity.CENTER_VERTICAL);
         android.widget.FrameLayout badge = new android.widget.FrameLayout(a);
         badge.setBackground(UiHelper.pillBg(a, UiHelper.alpha(color, 0.16f), 0, 11));
+        badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         badge.addView(UiHelper.icon(a, icon, color, 17),
             new android.widget.FrameLayout.LayoutParams(UiHelper.dp(a, 17), UiHelper.dp(a, 17), Gravity.CENTER));
         top.addView(badge, new LinearLayout.LayoutParams(UiHelper.dp(a, 32), UiHelper.dp(a, 32)));

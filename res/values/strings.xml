@@ -457,7 +457,7 @@
     <string name="about_faq_value">%d answers</string>
     <string name="about_log_value">Recent actions</string>
     <string name="about_privacy_short">Privacy</string>
-    <string name="about_privacy_value">Ping &amp; policy</string>
+    <string name="about_privacy_value">No telemetry</string>
     <string name="about_backup_short">Backup</string>
     <string name="about_backup_value">Export · import</string>
     <string name="about_more">More</string>

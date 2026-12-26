@@ -45,18 +45,22 @@ public class OnboardingActivity extends Activity {
         PacingView(Context c) {
             super(c);
             dp = c.getResources().getDisplayMetrics().density;
+            float sp = Math.min(c.getResources().getDisplayMetrics().scaledDensity, dp * 1.25f);
             track.setColor(UiHelper.COL_OUTLINE);
             track.setStrokeWidth(2 * dp);
             track.setPathEffect(new DashPathEffect(new float[]{3 * dp, 7 * dp}, 0));
-            label.setTextSize(15 * dp);
+            label.setTextSize(15 * sp);
             label.setTypeface(UiHelper.TF_BOLD);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
 
         @Override
         protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight(), r = 10 * dp, pad = 74 * dp;
-            double t = System.nanoTime() / 1e9;
-            int[][] lanes = {{60, 0xFF94A3B8}, {120, UiHelper.COL_PRIMARY}};
+            float w = getWidth(), h = getHeight(), r = 10 * dp;
+            float pad = Math.max(74 * dp, label.measureText("120 Hz") + 12 * dp);
+            boolean moves = Motion.enabled();
+            double t = moves ? System.nanoTime() / 1e9 : 0.35;
+            int[][] lanes = {{60, UiHelper.COL_MUTED}, {120, UiHelper.COL_PRIMARY}};
             for (int i = 0; i < 2; i++) {
                 int hz = lanes[i][0], col = lanes[i][1];
                 float y = h * (i == 0 ? 0.3f : 0.72f);
@@ -73,7 +77,7 @@ public class OnboardingActivity extends Activity {
                     c.drawCircle(x, y, k == 0 ? r : r * 0.8f, dot);
                 }
             }
-            postInvalidateOnAnimation();
+            if (moves) postInvalidateOnAnimation();
         }
     }
 
@@ -94,12 +98,17 @@ public class OnboardingActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_launcher);
+        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         top.addView(logo, new LinearLayout.LayoutParams(dp(38), dp(38)));
         TextView name = UiHelper.text(this, getString(R.string.app_name), 17, UiHelper.COL_TEXT, UiHelper.TF_BOLD);
         name.setPadding(dp(10), 0, 0, 0);
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         skipBtn = UiHelper.text(this, getString(R.string.ob_skip), 15, UiHelper.COL_MUTED, UiHelper.TF_MEDIUM);
-        skipBtn.setPadding(dp(14), dp(10), dp(4), dp(10));
+        skipBtn.setGravity(Gravity.CENTER);
+        skipBtn.setMinHeight(dp(48));
+        skipBtn.setMinWidth(dp(48));
+        skipBtn.setPadding(dp(14), 0, dp(10), 0);
+        skipBtn.setBackground(UiHelper.ripple(this, null, 12));
         skipBtn.setOnClickListener(v -> {
             if (!understood) {
                 page = 1;
@@ -140,8 +149,33 @@ public class OnboardingActivity extends Activity {
         render();
     }
 
+    private Object backCallback;
+
+    private void syncBackCallback() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return;
+        android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
+        boolean want = page > 0;
+        if (want && backCallback == null) {
+            android.window.OnBackInvokedCallback cb = () -> {
+                if (page > 0) {
+                    page--;
+                    render();
+                }
+            };
+            d.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb);
+            backCallback = cb;
+        } else if (!want && backCallback != null) {
+            d.unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) backCallback);
+            backCallback = null;
+        }
+    }
+
     @Override
     protected void onDestroy() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && backCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) backCallback);
+            backCallback = null;
+        }
         super.onDestroy();
     }
 
@@ -244,6 +278,7 @@ public class OnboardingActivity extends Activity {
             for (int i = 0; i < 3; i++) {
                 View d = new View(this);
                 boolean on = i == page;
+                d.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 d.setBackground(UiHelper.pillBg(this, on ? UiHelper.COL_PRIMARY : UiHelper.COL_OUTLINE, 0, 99));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(on ? 24 : 8), dp(8));
                 lp.leftMargin = dp(4);
@@ -278,6 +313,8 @@ public class OnboardingActivity extends Activity {
                 }
             }
         }
+        dots.setContentDescription((page + 1) + " / 3");
+        syncBackCallback();
         Motion.morphVisibility(skipBtn, page == 0 || (page == 1 && understood), View.INVISIBLE);
         styleNext();
     }
@@ -286,7 +323,7 @@ public class OnboardingActivity extends Activity {
         LinearLayout demo = UiHelper.card(this);
         demo.setLayoutParams(UiHelper.matchWrap(this, 0));
         demo.setPadding(dp(18), dp(18), dp(18), dp(14));
-        demo.setBackground(UiHelper.gradientBg(this, 26, 0xFF0E2233, UiHelper.COL_SURFACE));
+        demo.setBackground(UiHelper.gradientBg(this, 26, UiHelper.COL_HERO_A, UiHelper.COL_SURFACE));
         demo.addView(new PacingView(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(120)));
         TextView cap = UiHelper.text(this, getString(R.string.ob1_demo), 12, UiHelper.COL_DIM, UiHelper.TF_REGULAR);
         cap.setGravity(Gravity.CENTER);
@@ -536,6 +573,7 @@ public class OnboardingActivity extends Activity {
     }
 
     private void styleAck(TextView ack) {
+        ack.setSelected(understood);
         ack.setText(getString(understood ? R.string.ob2_understood : R.string.ob2_understand));
         ack.setTextColor(understood ? UiHelper.COL_ON_PRIMARY : UiHelper.COL_TEXT);
         if (understood) {

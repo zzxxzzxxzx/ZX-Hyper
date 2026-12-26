@@ -110,7 +110,7 @@ final class CheckPage implements Choreographer.FrameCallback {
 
         tDisplay = Tabs.tile(a, R.drawable.ui_display, UiHelper.COL_PRIMARY, s(R.string.stat_display), "--", null);
         tTesting = Tabs.tile(a, R.drawable.ui_gauge, UiHelper.COL_ACCENT_2, s(R.string.stat_testing), s(R.string.hz_value, testFps), null);
-        View tPanel = Tabs.tile(a, R.drawable.ui_phone, 0xFFA78BFA, s(R.string.stat_panel), s(R.string.hz_value, maxHz), null);
+        View tPanel = Tabs.tile(a, R.drawable.ui_phone, UiHelper.violetAccent(), s(R.string.stat_panel), s(R.string.hz_value, maxHz), null);
         boolean pk = FpsApplier.isPowerKeeperInstalled(a);
         View tPk = Tabs.tile(a, R.drawable.ui_gamepad, pk ? UiHelper.COL_TEAL : UiHelper.COL_WARN, s(R.string.stat_pk),
             s(pk ? R.string.found : R.string.missing), null);
@@ -130,9 +130,9 @@ final class CheckPage implements Choreographer.FrameCallback {
         TextView rep = UiHelper.button(a, s(R.string.tester_report), R.drawable.ui_flag, false, v -> openIssue());
         report = rep;
         setReportReady(false);
-        LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         l1.rightMargin = dp(5);
-        LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         l2.leftMargin = dp(5);
         row.addView(copy, l1);
         row.addView(rep, l2);
@@ -335,21 +335,27 @@ final class CheckPage implements Choreographer.FrameCallback {
             arc.setStrokeCap(Paint.Cap.ROUND);
             tick.setStrokeWidth(2 * density);
             tick.setStrokeCap(Paint.Cap.ROUND);
-            label.setTextSize(11 * density);
+            float sp = Math.min(c.getResources().getDisplayMetrics().scaledDensity, density * 1.25f);
+            label.setTextSize(11 * sp);
             label.setTextAlign(Paint.Align.CENTER);
             label.setTypeface(UiHelper.TF_BOLD);
-            big.setTextSize(56 * density);
+            big.setTextSize(56 * sp);
             big.setTextAlign(Paint.Align.CENTER);
             big.setTypeface(UiHelper.TF_DISPLAY);
             big.setColor(UiHelper.COL_TEXT);
-            small.setTextSize(12 * density);
+            small.setTextSize(12 * sp);
             small.setTextAlign(Paint.Align.CENTER);
             small.setTypeface(UiHelper.TF_BOLD);
             small.setLetterSpacing(0.2f);
             small.setColor(UiHelper.COL_MUTED);
+            setContentDescription("-- FPS");
         }
 
-        void setValue(float v) { value = v; invalidate(); }
+        void setValue(float v) {
+            value = v;
+            setContentDescription(v < 1 ? "-- FPS" : Math.round(v) + " FPS");
+            invalidate();
+        }
 
         @Override protected void onMeasure(int w, int h) {
             int width = MeasureSpec.getSize(w);
@@ -370,7 +376,8 @@ final class CheckPage implements Choreographer.FrameCallback {
         }
 
         @Override protected void onDraw(Canvas c) {
-            shown += (value - shown) * 0.16f;
+            if (!Motion.enabled()) shown = value;
+            else shown += (value - shown) * 0.16f;
             float start = 150f, sweep = 240f;
             c.drawArc(oval, start, sweep, false, track);
             c.drawArc(oval, start, sweep * Math.max(0.005f, Math.min(1f, shown / max)), false, arc);
@@ -387,7 +394,7 @@ final class CheckPage implements Choreographer.FrameCallback {
             }
             c.drawText(shown < 1 ? "--" : String.valueOf(Math.round(shown)), cx, cy + 14 * density, big);
             c.drawText("FPS", cx, cy + 38 * density, small);
-            if (Math.abs(value - shown) > 0.2f) postInvalidateOnAnimation();
+            if (Motion.enabled() && Math.abs(value - shown) > 0.2f) postInvalidateOnAnimation();
         }
     }
 
@@ -399,6 +406,7 @@ final class CheckPage implements Choreographer.FrameCallback {
 
         MotionBarView(Context c) {
             super(c);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             trackPaint.setColor(UiHelper.alpha(UiHelper.COL_TEXT, 0.06f));
             puck.setColor(UiHelper.COL_PRIMARY);
         }

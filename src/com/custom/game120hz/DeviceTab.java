@@ -55,8 +55,14 @@ final class DeviceTab {
         TextView code = UiHelper.text(a, DeviceInfo.codename() + " · " + DeviceInfo.buildString(), 12.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
         code.setPadding(0, dp(4), 0, 0);
         col.addView(code);
-        chipRow(col, 12, Tabs.chip(a, DeviceInfo.romName(), UiHelper.COL_PRIMARY),
-            Tabs.chip(a, "Android " + Build.VERSION.RELEASE, UiHelper.COL_ACCENT_2));
+        String rom = DeviceInfo.romName();
+        String androidVer = "Android " + Build.VERSION.RELEASE;
+        if (rom.equals(androidVer)) {
+            chipRow(col, 12, Tabs.chip(a, rom, UiHelper.COL_PRIMARY));
+        } else {
+            chipRow(col, 12, Tabs.chip(a, rom, UiHelper.COL_PRIMARY),
+                Tabs.chip(a, androidVer, UiHelper.COL_ACCENT_2));
+        }
         chipRow(col, 6, Tabs.chip(a, DeviceInfo.regionLabel(), UiHelper.COL_TEAL));
         hero.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
         // the phone stands behind the card's bottom edge; tap it for the whole catalog
@@ -77,8 +83,8 @@ final class DeviceTab {
         tBattery = Tabs.tile(a, R.drawable.ui_battery, UiHelper.COL_TEAL, s(R.string.dev_sec_battery), "", details);
         tThermal = Tabs.tile(a, R.drawable.ui_thermo, UiHelper.COL_WARN, s(R.string.dev_sec_thermal), "", details);
         tRam = Tabs.tile(a, R.drawable.ui_cpu, UiHelper.COL_ACCENT_2, "RAM", "", details);
-        tStorage = Tabs.tile(a, R.drawable.ui_layers, 0xFFA78BFA, s(R.string.dev_storage), "", details);
-        tSoc = Tabs.tile(a, R.drawable.ui_cpu, 0xFF818CF8, s(R.string.dev_soc), chipName(phone), details);
+        tStorage = Tabs.tile(a, R.drawable.ui_layers, UiHelper.violetAccent(), s(R.string.dev_storage), "", details);
+        tSoc = Tabs.tile(a, R.drawable.ui_cpu, UiHelper.COL_ACCENT_2, s(R.string.dev_soc), chipName(phone), details);
         boolean pk = DeviceInfo.version(a, "com.miui.powerkeeper") != null;
         if (pk) {   // without PowerKeeper nothing can work, so that comes first
             int up = phone == null ? 0 : phone.optInt("works"), n = phone == null ? 0 : phone.optInt("reports");

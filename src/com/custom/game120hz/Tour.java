@@ -102,7 +102,7 @@ final class Tour {
         bubble.addView(b);
         LinearLayout row = new LinearLayout(h);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, h.dp(10), 0, 0);
+        row.setPadding(0, h.dp(4), 0, 0);
         TextView n = UiHelper.text(h, (i + 1) + " / " + stops.length, 12, UiHelper.COL_DIM, UiHelper.TF_MEDIUM);
         row.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
         boolean last = i == stops.length - 1;
