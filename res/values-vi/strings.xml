@@ -259,7 +259,7 @@
     <string name="about_website">Trang web</string>
     <string name="about_section_help">Trợ giúp &amp; thiết lập</string>
     <string name="about_whats_new">Có gì mới</string>
-    <string name="about_ping_body">Tối đa mỗi 12 giờ sau khi thiết lập, ứng dụng gọi hyper120.aten-systems.site/api/ping kèm ID cài đặt ngẫu nhiên và phiên bản ứng dụng. Không có tên, tài khoản, vị trí hay danh sách ứng dụng. Chỉ để đếm người dùng hoạt động.</string>
+    <string name="about_ping_body">ZX Hyper không gửi dữ liệu theo dõi, quảng cáo hay phân tích. Ứng dụng chỉ kết nối tới github.com/zzxxzzxxzx/ZX-Hyper để kiểm tra cập nhật và danh sách game/FAQ.</string>
     <string name="log_empty">Chưa có gì. Các thao tác như Áp dụng và chọn sẽ hiện ở đây.</string>
     <string name="cl_50_title">1.0.0 · Bản phát hành đầu tiên ZX Hyper</string>
     <string name="cl_50_1">Bố cục bốn tab mới với thanh Liquid Glass nổi và hiệu ứng lò xo 120 Hz</string>

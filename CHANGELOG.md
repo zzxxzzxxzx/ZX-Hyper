@@ -2,6 +2,21 @@
 
 All notable changes to **ZX Hyper** are documented in this file.
 
+## [v1.0.1] - 2026-12-26
+
+### Fixed & Changed
+- **Update checker & catalogs now point exclusively to `zzxxzzxxzx/ZX-Hyper`**
+  - Removed upstream `hyper120.aten-systems.site/version.json` check so the app never prompts to "update" to upstream Hyper120 v5.1.
+  - Namespaced update cache keys (`upd_zx_*`) so any stale upstream `v5.1` cached on existing installs is ignored immediately.
+  - Update checker now selects `ZX-Hyper.apk` directly from GitHub Releases and extracts release notes automatically.
+  - Switched `Community`, `FaqData`, `GameCaps`, `Phones`, `AboutPage`, and `HomeActivity` links/catalogs to `github.com/zzxxzzxxzx/ZX-Hyper`.
+  - Replaced upstream XDA/Reddit buttons on About with **Releases**, **Changelog**, and **Issues** links for our repo.
+- **Removed upstream telemetry ping**
+  - Disabled `pingActiveUser` (no background pings to `hyper120.aten-systems.site/api/ping`) and updated Privacy text across all 7 locales.
+- **Removed all donate / coffee / beta UI**
+  - Removed Buy Me a Coffee banners, sheets, About row, delayed post-check prompt, and upstream Google Play beta teasers.
+  - Streamlined first-launch onboarding to 3 clean steps (removed the donate step and countdown timer).
+
 ## [v1.0.0] - 2026-12-26
 
 Initial release of **ZX Hyper** (forked from Hyper120).

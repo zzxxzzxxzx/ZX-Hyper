@@ -263,7 +263,7 @@
     <string name="about_website">Situs web</string>
     <string name="about_section_help">Bantuan &amp; penyiapan</string>
     <string name="about_whats_new">Yang baru</string>
-    <string name="about_ping_body">Paling sering tiap 12 jam setelah penyiapan, aplikasi memanggil hyper120.aten-systems.site/api/ping dengan ID instalasi acak dan versi aplikasi. Tanpa nama, akun, lokasi atau daftar aplikasi. Hanya menghitung pengguna aktif.</string>
+    <string name="about_ping_body">ZX Hyper tidak mengirim telemetri, iklan, atau analitik. Aplikasi hanya terhubung ke github.com/zzxxzzxxzx/ZX-Hyper untuk memeriksa pembaruan dan daftar game/FAQ.</string>
     <string name="plus_honest">Override 120Hz inti tetap gratis selamanya. ZX Hyper membuka batas 60Hz HyperOS dan tidak bisa melewati batas FPS internal game.</string>
     <string name="log_empty">Belum ada. Aksi seperti Terapkan dan pilihan muncul di sini.</string>
     <string name="cl_50_title">1.0.0 · Rilis awal ZX Hyper</string>

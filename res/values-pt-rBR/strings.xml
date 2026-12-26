@@ -260,7 +260,7 @@
     <string name="about_website">Site</string>
     <string name="about_section_help">Ajuda e ajustes</string>
     <string name="about_whats_new">Novidades</string>
-    <string name="about_ping_body">No máximo a cada 12 h após a configuração, o app acessa hyper120.aten-systems.site/api/ping com um ID de instalação aleatório e a versão do app. Sem nome, conta, localização ou lista de apps. Só conta usuários ativos.</string>
+    <string name="about_ping_body">O ZX Hyper não envia telemetria, anúncios nem análises. Ele só se conecta a github.com/zzxxzzxxzx/ZX-Hyper para verificar atualizações e listas de jogos/FAQ.</string>
     <string name="log_empty">Nada ainda. Ações como Aplicar e seleções aparecem aqui.</string>
     <string name="cl_50_title">1.0.0 · Lançamento inicial do ZX Hyper</string>
     <string name="cl_50_1">Novo layout de quatro abas com barra Liquid Glass flutuante e animações de mola a 120 Hz</string>

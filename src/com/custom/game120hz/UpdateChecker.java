@@ -8,28 +8,25 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Tells users when a newer ZX Hyper is out.
+ * Tells users when a newer ZX Hyper release is out on GitHub.
  *
- * Source: https://hyper120.aten-systems.site/version.json (web/version.json in the repo — update it
- * AFTER the GitHub release is live, that's what switches the prompt on). Falls back to the GitHub
- * releases API. Checked at most every 6 h; the result is cached so the banner works offline.
+ * Source: https://api.github.com/repos/zzxxzzxxzx/ZX-Hyper/releases/latest
+ * Checked at most every 6 h; the result is cached so the banner works offline.
  */
 final class UpdateChecker {
-    static final String SITE_URL = "https://hyper120.aten-systems.site/version.json";
     static final String GITHUB_URL = "https://api.github.com/repos/zzxxzzxxzx/ZX-Hyper/releases/latest";
-    static final String DEFAULT_DOWNLOAD = "https://hyper120.aten-systems.site/download?src=app";
+    static final String DEFAULT_DOWNLOAD = "https://github.com/zzxxzzxxzx/ZX-Hyper/releases/latest";
     private static final String PREFS = "game_120hz_prefs";
-    private static final String K_LAST = "upd_last_check_ms";
-    private static final String K_LATEST = "upd_latest";
-    private static final String K_URL = "upd_url";
-    private static final String K_NOTES = "upd_notes";
-    private static final String K_PROMPTED = "upd_prompted";
-    private static final String K_SNOOZE = "upd_snooze_until";
+    private static final String K_LAST = "upd_zx_last_check_ms";
+    private static final String K_LATEST = "upd_zx_latest";
+    private static final String K_URL = "upd_zx_url";
+    private static final String K_NOTES = "upd_zx_notes";
+    private static final String K_PROMPTED = "upd_zx_prompted";
+    private static final String K_SNOOZE = "upd_zx_snooze_until";
     private static final long INTERVAL_MS = 6L * 60L * 60L * 1000L;
     private static final long SNOOZE_MS = 3L * 24L * 60L * 60L * 1000L;
 
@@ -49,7 +46,7 @@ final class UpdateChecker {
         return sp(c).getString(K_URL, DEFAULT_DOWNLOAD);
     }
 
-    /** Release notes lines in the user's language (may be empty). */
+    /** Release notes lines (may be empty). */
     static String[] notes(Context c) {
         String n = sp(c).getString(K_NOTES, "");
         return n.isEmpty() ? new String[0] : n.split("\n");
@@ -81,42 +78,63 @@ final class UpdateChecker {
             return;
         }
         new Thread(() -> {
-            boolean ok = fetchSite(app) || fetchGithub(app);
+            boolean ok = fetchGithub(app);
             if (ok) sp(app).edit().putLong(K_LAST, System.currentTimeMillis()).apply();
             main.post(done);
         }).start();
-    }
-
-    private static boolean fetchSite(Context c) {
-        try {
-            JSONObject j = new JSONObject(get(SITE_URL, c));
-            String v = j.getString("version").replaceFirst("^v", "");
-            String lang = Locale.getDefault().getLanguage();
-            if ("id".equals(lang)) lang = "in";
-            JSONObject notes = j.optJSONObject("notes");
-            JSONArray arr = notes == null ? null : notes.optJSONArray(lang);
-            if (arr == null && notes != null) arr = notes.optJSONArray("en");
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; arr != null && i < arr.length() && i < 6; i++) {
-                if (sb.length() > 0) sb.append('\n');
-                sb.append(arr.getString(i));
-            }
-            save(c, v, j.optString("url", DEFAULT_DOWNLOAD), sb.toString());
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
     }
 
     private static boolean fetchGithub(Context c) {
         try {
             JSONObject j = new JSONObject(get(GITHUB_URL, c));
             String v = j.getString("tag_name").replaceFirst("^v", "");
-            save(c, v, DEFAULT_DOWNLOAD, "");
+            String url = j.optString("html_url", DEFAULT_DOWNLOAD);
+            JSONArray assets = j.optJSONArray("assets");
+            if (assets != null) {
+                String fallbackApk = null;
+                for (int i = 0; i < assets.length(); i++) {
+                    JSONObject a = assets.getJSONObject(i);
+                    String name = a.optString("name", "");
+                    String dl = a.optString("browser_download_url", "");
+                    if ("ZX-Hyper.apk".equals(name) && dl.startsWith("https://")) {
+                        url = dl;
+                        break;
+                    }
+                    if (fallbackApk == null && name.endsWith(".apk") && dl.startsWith("https://")) {
+                        fallbackApk = dl;
+                    }
+                }
+                if (url.equals(j.optString("html_url", DEFAULT_DOWNLOAD)) && fallbackApk != null) {
+                    url = fallbackApk;
+                }
+            }
+            save(c, v, url, parseNotes(j.optString("body", "")));
             return true;
         } catch (Exception e) {
             return false;
         }
+    }
+
+    private static String parseNotes(String body) {
+        if (body == null || body.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        boolean inCode = false;
+        int count = 0;
+        for (String raw : body.split("\\r?\\n")) {
+            String line = raw.trim();
+            if (line.startsWith("```")) { inCode = !inCode; continue; }
+            if (inCode || line.isEmpty()) continue;
+            if (line.startsWith("### SHA-256") || line.startsWith("### Credits")) break;
+            if (line.startsWith("- ") || line.startsWith("* ")) {
+                String item = line.substring(2).replace("**", "").trim();
+                if (!item.isEmpty()) {
+                    if (sb.length() > 0) sb.append('\n');
+                    sb.append(item);
+                    if (++count >= 6) break;
+                }
+            }
+        }
+        return sb.toString();
     }
 
     private static void save(Context c, String v, String url, String notes) {
@@ -130,7 +148,7 @@ final class UpdateChecker {
             conn.setConnectTimeout(5000);
             conn.setReadTimeout(5000);
             conn.setRequestProperty("User-Agent", "ZX-Hyper/" + FpsApplier.appVersion(c));
-            conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("Accept", "application/vnd.github+json");
             if (conn.getResponseCode() != 200) throw new RuntimeException("HTTP " + conn.getResponseCode());
             try (InputStream in = conn.getInputStream()) {
                 ByteArrayOutputStream bo = new ByteArrayOutputStream();

@@ -47,7 +47,7 @@ public final class FpsApplier {
     private static final String KEY_COFFEE_DISMISSED = "coffee_dismissed";
     private static final String KEY_COFFEE_SNOOZE_UNTIL = "coffee_snooze_until";
     private static final long COFFEE_SNOOZE_MS = 7L * 24L * 60L * 60L * 1000L;
-    private static final String PING_URL = "https://hyper120.aten-systems.site/api/ping";
+    /** Upstream telemetry ping removed: ZX Hyper sends no usage pings. */
     private static final long PING_INTERVAL_MS = 12L * 60L * 60L * 1000L;
     private static final String ACTION_OVERRIDE = "com.xiaomi.joyose.OVERRIDE_GAME_FRESHRATE";
     private static final String POWERKEEPER_PKG = "com.miui.powerkeeper";
@@ -713,43 +713,8 @@ public final class FpsApplier {
         pingActiveUser(ctx);
     }
 
-    /** Sends an anonymous ping at most once per 12 hours after setup finishes. */
-    public static void pingActiveUser(Context ctx) {
-        if (!isOnboarded(ctx)) return;
-        Context app = ctx.getApplicationContext();
-        new Thread(() -> {
-            synchronized (PING_LOCK) {
-                sendUsagePing(app);
-            }
-        }, "ZX Hyper usage").start();
-    }
-
-    private static void sendUsagePing(Context ctx) {
-        SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        long now = System.currentTimeMillis();
-        if (now - sp.getLong(KEY_LAST_PING, 0L) < PING_INTERVAL_MS) {
-            return;
-        }
-        String id = sp.getString(KEY_ANON_ID, null);
-        if (id == null || id.isEmpty()) {
-            id = UUID.randomUUID().toString();
-            sp.edit().putString(KEY_ANON_ID, id).apply();
-        }
-        HttpURLConnection conn = null;
-        try {
-            URL url = new URL(PING_URL + "?id=" + id + "&v=" + appVersion(ctx));
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(3000);
-            conn.setReadTimeout(3000);
-            conn.setRequestMethod("GET");
-            if (conn.getResponseCode() == 200) {
-                sp.edit().putLong(KEY_LAST_PING, System.currentTimeMillis()).apply();
-            }
-        } catch (Exception ignored) {
-        } finally {
-            if (conn != null) conn.disconnect();
-        }
-    }
+    /** Sends no telemetry or analytics pings in ZX Hyper. */
+    public static void pingActiveUser(Context ctx) {}
 
     /** Records a distinct calendar day the user actively opened ZX Hyper. */
     /** The random install ID used by the usage ping (created on first use). */
@@ -784,15 +749,9 @@ public final class FpsApplier {
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_VERIFIED_COUNT, 0);
     }
 
-    /** True when the app is verified working and actively used, and the user hasn't dismissed/snoozed. */
+    /** Donate prompt removed in ZX Hyper. */
     public static boolean shouldShowCoffeePrompt(Context ctx) {
-        if (!isOnboarded(ctx) || !isPowerKeeperInstalled(ctx)) return false;
-        SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        if (sp.getBoolean(KEY_COFFEE_DISMISSED, false)) return false;
-        if (System.currentTimeMillis() < sp.getLong(KEY_COFFEE_SNOOZE_UNTIL, 0L)) return false;
-        int verified = sp.getInt(KEY_VERIFIED_COUNT, 0);
-        int days = sp.getInt(KEY_ACTIVE_DAYS, 0);
-        return (verified >= 2 && days >= 2) || verified >= 3;
+        return false;
     }
 
     public static void snoozeCoffeePrompt(Context ctx) {

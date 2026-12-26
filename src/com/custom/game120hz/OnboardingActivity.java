@@ -28,25 +28,6 @@ public class OnboardingActivity extends Activity {
     private boolean understood = false;
     /** Existing users see "you just updated, settings kept" instead of the welcome page. */
     private boolean updater;
-    private int supportSecondsLeft = 2;
-    private boolean supportUnlocked = false;
-    private final android.os.Handler timerHandler = new android.os.Handler(android.os.Looper.getMainLooper());
-    private final Runnable supportTick = new Runnable() {
-        @Override
-        public void run() {
-            if (isFinishing() || isDestroyed() || page != 3) return;
-            if (supportSecondsLeft > 0) {
-                supportSecondsLeft--;
-                styleNext();
-                if (supportSecondsLeft > 0) {
-                    timerHandler.postDelayed(this, 1000L);
-                } else {
-                    supportUnlocked = true;
-                    styleNext();
-                }
-            }
-        }
-    };
     private LinearLayout body;
     private LinearLayout dots;
     private TextView nextBtn;
@@ -102,8 +83,6 @@ public class OnboardingActivity extends Activity {
         UiHelper.setupDarkBars(this);
         updater = FpsApplier.isUpdateFromOlder(this);
         FaqData.init(this);
-        // Live supporter wall: redraw the support page if new names arrive while it is open.
-        Plus.refreshWall(this, () -> { if (!isFinishing() && page >= 3) render(); });
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -148,8 +127,7 @@ public class OnboardingActivity extends Activity {
 
         nextBtn = UiHelper.button(this, "", 0, true, v -> {
             if (page == 1 && !understood) return;
-            if (page == 3 && supportSecondsLeft > 0) return;
-            if (page < 3) {
+            if (page < 2) {
                 page++;
                 render();
             } else {
@@ -164,7 +142,6 @@ public class OnboardingActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        timerHandler.removeCallbacks(supportTick);
         super.onDestroy();
     }
 
@@ -225,10 +202,9 @@ public class OnboardingActivity extends Activity {
     }
 
     private int renderedPage = -1;
-    private final View[] dotViews = new View[4];
+    private final View[] dotViews = new View[3];
 
     private void render() {
-        timerHandler.removeCallbacks(supportTick);
         int prevPage = renderedPage;
         float dir = prevPage < 0 ? 1f : (page >= prevPage ? 1f : -1f);
         body.removeAllViews();
@@ -236,8 +212,7 @@ public class OnboardingActivity extends Activity {
         if (page == 0 && updater) pageWhatsNew();
         else if (page == 0) pageIntro();
         else if (page == 1) pageRequirements();
-        else if (page == 2) pageKeepRunning();
-        else pageSupport();
+        else pageKeepRunning();
 
         if (page == 0) addSetupFaq("safe", "compat", "adaptive");
         else if (page == 1) addSetupFaq("stuck60", "high", "heat");
@@ -266,7 +241,7 @@ public class OnboardingActivity extends Activity {
         }
 
         if (dots.getChildCount() == 0) {
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 3; i++) {
                 View d = new View(this);
                 boolean on = i == page;
                 d.setBackground(UiHelper.pillBg(this, on ? UiHelper.COL_PRIMARY : UiHelper.COL_OUTLINE, 0, 99));
@@ -277,7 +252,7 @@ public class OnboardingActivity extends Activity {
                 dotViews[i] = d;
             }
         } else {
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 3; i++) {
                 View d = dotViews[i];
                 if (d == null) continue;
                 boolean on = i == page;
@@ -445,80 +420,6 @@ public class OnboardingActivity extends Activity {
         body.addView(batteryTile);
         body.addView(stepTile(3, R.drawable.ui_settings, getString(R.string.ob3_s_autostart),
             false, null, v -> UiHelper.openAutostart(this)));
-
-        LinearLayout usage = UiHelper.card(this);
-        usage.setLayoutParams(UiHelper.matchWrap(this, 12));
-        usage.setPadding(dp(12), dp(2), dp(12), dp(2));
-        usage.addView(UiHelper.row(this, R.drawable.ui_info, UiHelper.COL_PRIMARY,
-            getString(R.string.set_usage_title), getString(R.string.set_usage_sub), null, null));
-        body.addView(usage);
-    }
-
-    private void pageSupport() {
-        LinearLayout hero = new LinearLayout(this);
-        hero.setOrientation(LinearLayout.VERTICAL);
-        hero.setGravity(Gravity.CENTER_HORIZONTAL);
-        hero.addView(new SadCoffeeView(this), new LinearLayout.LayoutParams(dp(168), dp(148)));
-
-        TextView chip = UiHelper.chip(this, getString(R.string.coffee_chip_1usd), UiHelper.COL_COFFEE_BG);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cp.topMargin = dp(4);
-        hero.addView(chip, cp);
-
-        TextView t = UiHelper.text(this, getString(R.string.ob4_title), 28, UiHelper.COL_TEXT, UiHelper.TF_BOLD);
-        t.setLetterSpacing(-0.02f);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(0, dp(14), 0, dp(6));
-        hero.addView(t);
-
-        TextView sub = UiHelper.text(this, getString(R.string.ob4_body), 15, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
-        sub.setGravity(Gravity.CENTER);
-        hero.addView(sub);
-        body.addView(hero);
-
-        LinearLayout card = UiHelper.card(this);
-        card.setLayoutParams(UiHelper.matchWrap(this, 18));
-        card.setPadding(dp(18), dp(18), dp(18), dp(18));
-        card.setBackground(UiHelper.pillBg(this, UiHelper.alpha(UiHelper.COL_COFFEE_BG, 0.08f),
-            UiHelper.alpha(UiHelper.COL_COFFEE_BG, 0.35f), 22));
-        TextView note = UiHelper.text(this, getString(R.string.ob4_hs_note), 14.5f, UiHelper.COL_TEXT, UiHelper.TF_MEDIUM);
-        note.setLineSpacing(dp(4), 1f);
-        note.setGravity(Gravity.CENTER);
-        card.addView(note);
-
-        TextView coffeeBtn = UiHelper.button(this, getString(Plus.STORE ? R.string.plus_title : R.string.coffee_cta_1usd),
-            Plus.STORE ? R.drawable.ui_zap : R.drawable.ui_coffee, true, v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
-            supportSecondsLeft = 0;
-            supportUnlocked = true;
-            timerHandler.removeCallbacks(supportTick);
-            styleNext();
-            // Play build: Google Play Billing only; the coffee link stays on GitHub and the website
-            if (Plus.STORE) Plus.openStore(this);
-            else UiHelper.openUrl(this, UiHelper.BUY_ME_A_COFFEE_URL);
-        });
-        coffeeBtn.setTextColor(0xFF1A1200);
-        coffeeBtn.setBackground(UiHelper.ripple(this,
-            UiHelper.gradientBg(this, 18, UiHelper.COL_COFFEE_BG, 0xFFFDE047), 18));
-        android.graphics.drawable.Drawable[] d = coffeeBtn.getCompoundDrawables();
-        if (d[0] != null) d[0].setTint(0xFF1A1200);
-        ((LinearLayout.LayoutParams) coffeeBtn.getLayoutParams()).topMargin = dp(18);
-        card.addView(coffeeBtn);
-        body.addView(card);
-
-        View wall = Plus.setupWall(this);
-        if (wall != null) body.addView(wall);
-
-        TextView free = UiHelper.text(this, getString(R.string.ob4_free_note), 12.5f, UiHelper.COL_DIM, UiHelper.TF_REGULAR);
-        free.setGravity(Gravity.CENTER);
-        free.setPadding(dp(8), dp(12), dp(8), 0);
-        body.addView(free, UiHelper.matchWrap(this, 0));
-
-        if (!supportUnlocked) {
-            supportSecondsLeft = 2;
-            timerHandler.postDelayed(supportTick, 1000L);
-        }
     }
 
 
@@ -648,14 +549,11 @@ public class OnboardingActivity extends Activity {
 
     private void styleNext() {
         boolean needAck = page == 1 && !understood;
-        boolean waitSupport = page == 3 && !supportUnlocked && supportSecondsLeft > 0;
-        boolean disabled = needAck || waitSupport;
-        nextBtn.setEnabled(!disabled);
-        nextBtn.setAlpha(disabled ? 0.4f : 1f);
+        nextBtn.setEnabled(!needAck);
+        nextBtn.setAlpha(needAck ? 0.4f : 1f);
         if (needAck) nextBtn.setText(getString(R.string.ob2_understand_first));
-        else if (waitSupport) nextBtn.setText(getString(R.string.ob4_wait, supportSecondsLeft));
         else if (page == 2 && !screenReady()) nextBtn.setText(getString(R.string.ob3_continue_test));
-        else nextBtn.setText(getString(page < 3 ? R.string.ob_next : R.string.ob_done));
+        else nextBtn.setText(getString(page < 2 ? R.string.ob_next : R.string.ob_done));
     }
 
     private int dp(float v) {

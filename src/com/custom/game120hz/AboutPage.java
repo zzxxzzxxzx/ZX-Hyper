@@ -25,10 +25,11 @@ import org.json.JSONObject;
  * privacy. The GitHub build also checks for updates here.
  */
 final class AboutPage {
-    private static final String PRIVACY_URL = "https://hyper120.aten-systems.site/privacy.html";
-    private static final String SITE_URL = "https://hyper120.aten-systems.site/";
-    private static final String XDA_URL = "https://xdaforums.com/search/?q=Hyper120";
-    private static final String REDDIT_URL = "https://www.reddit.com/r/hyper120/";
+    private static final String PRIVACY_URL = UiHelper.GITHUB_REPO_URL + "#how-it-works";
+    private static final String SITE_URL = UiHelper.GITHUB_REPO_URL;
+    private static final String RELEASES_URL = UiHelper.GITHUB_REPO_URL + "/releases";
+    private static final String CHANGELOG_URL = UiHelper.GITHUB_REPO_URL + "/blob/main/CHANGELOG.md";
+    private static final String ISSUES_URL = UiHelper.GITHUB_REPO_URL + "/issues";
     private final Activity a;
     private final LogSource log;
     private boolean checking = false;
@@ -68,7 +69,7 @@ final class AboutPage {
         root.addView(hero);
 
         View support = Plus.supportRow(a, v -> open(R.string.about_section_plus, supportContent()));
-        root.addView(support != null ? support : coffeeCard());
+        if (support != null) root.addView(support);
 
         root.addView(sectionLabel(a.getString(R.string.about_appearance)));
         root.addView(appearanceContent());
@@ -94,9 +95,9 @@ final class AboutPage {
         row.setLayoutParams(UiHelper.matchWrap(a, 16));
         Object[][] items = {
             {R.drawable.ui_code, "GitHub", UiHelper.GITHUB_REPO_URL, 0xFFA5B4FC},
-            {R.drawable.ui_display, a.getString(R.string.about_website), SITE_URL, UiHelper.COL_PRIMARY},
-            {R.drawable.ui_share, "XDA", XDA_URL, 0xFFF59E0B},
-            {R.drawable.ui_share, "Reddit", REDDIT_URL, 0xFFFF5700},
+            {R.drawable.ui_display, a.getString(R.string.about_website), RELEASES_URL, UiHelper.COL_PRIMARY},
+            {R.drawable.ui_star, "Changelog", CHANGELOG_URL, UiHelper.COL_TEAL},
+            {R.drawable.ui_flag, "Issues", ISSUES_URL, 0xFFF59E0B},
         };
         for (int i = 0; i < items.length; i++) {
             final String url = (String) items[i][2];
@@ -212,7 +213,7 @@ final class AboutPage {
         }
         TextView more = UiHelper.text(a, a.getString(R.string.faq_more), 13, UiHelper.COL_PRIMARY, UiHelper.TF_MEDIUM);
         more.setPadding(0, dp(12), 0, dp(6));
-        more.setOnClickListener(v -> UiHelper.openUrl(a, SITE_URL + "#faq"));
+        more.setOnClickListener(v -> UiHelper.openUrl(a, SITE_URL + "#readme"));
         faq.addView(more);
         if (Plus.STORE) return faq;   // Play shows the honesty line under the tiers
         LinearLayout c = box();
@@ -274,14 +275,6 @@ final class AboutPage {
         card.addView(r);
         card.addView(ToolsTab.codeBlock(a, AutomationReceiver.EXAMPLE));
         return card;
-    }
-
-    private View coffeeCard() {
-        LinearLayout coffee = group();
-        compact(coffee, UiHelper.row(a, R.drawable.ui_coffee, UiHelper.COL_COFFEE_BG,
-            a.getString(R.string.about_coffee), a.getString(R.string.about_coffee_sub), null,
-            v -> UiHelper.openUrl(a, UiHelper.BUY_ME_A_COFFEE_URL)));
-        return coffee;
     }
 
     /** The Play build's "Your support" subpage. */

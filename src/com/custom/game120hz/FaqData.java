@@ -26,7 +26,7 @@ import org.json.JSONObject;
  * Answer format: one line per paragraph, "1. " numbered step, "- " bullet, **bold**.
  */
 final class FaqData {
-    static final String REMOTE_URL = "https://hyper120.aten-systems.site/faq.json";
+    static final String REMOTE_URL = "https://raw.githubusercontent.com/zzxxzzxxzx/ZX-Hyper/main/res/raw/faq.json";
     private static final String CACHE_FILE = "faq.json";
     private static final String PREFS = "game_120hz_prefs";
     private static final String KEY_LAST_FETCH = "faq_last_fetch_ms";

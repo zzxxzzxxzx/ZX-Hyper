@@ -264,7 +264,7 @@
     <string name="about_website">Sitio web</string>
     <string name="about_section_help">Ayuda y configuración</string>
     <string name="about_whats_new">Novedades</string>
-    <string name="about_ping_body">Como mucho cada 12 h tras la configuración, la app llama a hyper120.aten-systems.site/api/ping con un ID de instalación aleatorio y la versión. Sin nombre, cuenta, ubicación ni lista de apps. Solo cuenta usuarios activos.</string>
+    <string name="about_ping_body">ZX Hyper no envía telemetría, anuncios ni análisis. Solo se conecta a github.com/zzxxzzxxzx/ZX-Hyper para buscar actualizaciones y actualizar las listas.</string>
     <string name="plus_honest">El override de 120 Hz sigue gratis para siempre. ZX Hyper quita el límite de 60 Hz de HyperOS y no puede saltarse el límite de FPS propio de un juego.</string>
     <string name="log_empty">Nada aún. Aquí aparecen acciones como Aplicar y selecciones.</string>
     <string name="cl_50_title">1.0.0 · Lanzamiento inicial de ZX Hyper</string>

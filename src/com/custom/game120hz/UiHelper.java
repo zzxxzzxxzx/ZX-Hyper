@@ -25,7 +25,6 @@ import android.widget.TextView;
 
 /** ZX Hyper design system: colour tokens, type scale and small view builders. */
 public final class UiHelper {
-    public static final String BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/rohan_reyes";
     public static final String GITHUB_REPO_URL = "https://github.com/zzxxzzxxzx/ZX-Hyper";
 
     // Colour tokens

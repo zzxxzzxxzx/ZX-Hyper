@@ -145,7 +145,7 @@ extras   override_pkg_name = com.mobile.legends
 
 PowerKeeper adds the app to `mPrivGames` and lifts the cap. PowerKeeper itself and adaptive refresh (`is_smart_fps=1`) stay on.
 
-**Privacy:** no account, no ads, no third-party analytics SDKs. Anonymous active-user ping uses `hyper120.aten-systems.site/api/ping` (disclosed during setup and in **About**): random install ID and app version only, at most once every 12 hours.
+**Privacy:** no account, no ads, no third-party analytics SDKs, and no telemetry pings. ZX Hyper only connects to `github.com/zzxxzzxxzx/ZX-Hyper` to check for updates and refresh the bundled game/FAQ lists.
 
 ## Build from source
 

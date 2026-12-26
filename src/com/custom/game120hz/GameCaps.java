@@ -32,7 +32,7 @@ final class GameCaps {
     static final int MAX_90 = 90;
     static final int UP_TO_120 = 120;
 
-    static final String REMOTE_URL = "https://hyper120.aten-systems.site/games.json";
+    static final String REMOTE_URL = "https://raw.githubusercontent.com/zzxxzzxxzx/ZX-Hyper/main/res/raw/games.json";
     private static final String CACHE_FILE = "games.json";
     private static final String PREFS = "game_120hz_prefs";
     private static final String KEY_LAST_FETCH = "games_last_fetch_ms";

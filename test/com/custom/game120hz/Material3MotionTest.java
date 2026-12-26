@@ -107,4 +107,14 @@ public class Material3MotionTest {
         view.performClick();
         assertEquals(View.GONE, answer.getVisibility());
     }
+
+    @Test public void endpointsPointToZxHyperAndDonateDisabled() {
+        Activity a = Robolectric.buildActivity(Activity.class).create().get();
+        assertTrue(UpdateChecker.GITHUB_URL.contains("zzxxzzxxzx/ZX-Hyper"));
+        assertTrue(UpdateChecker.DEFAULT_DOWNLOAD.contains("zzxxzzxxzx/ZX-Hyper"));
+        assertFalse(UpdateChecker.DEFAULT_DOWNLOAD.contains("aten-systems"));
+        assertFalse(UpdateChecker.GITHUB_URL.contains("Rohan-Reyes"));
+        assertTrue(UiHelper.GITHUB_REPO_URL.contains("zzxxzzxxzx/ZX-Hyper"));
+        assertFalse(FpsApplier.shouldShowCoffeePrompt(a));
+    }
 }

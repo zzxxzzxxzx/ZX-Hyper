@@ -260,7 +260,7 @@
     <string name="about_website">Website</string>
     <string name="about_section_help">Tulong at setup</string>
     <string name="about_whats_new">Ano\'ng bago</string>
-    <string name="about_ping_body">Pinakamadalas kada 12 h pagkatapos ng setup, tinatawag ng app ang hyper120.aten-systems.site/api/ping na may random install ID at app version. Walang pangalan, account, location o app list. Binibilang lang nito ang active users.</string>
+    <string name="about_ping_body">Walang ipinapadalang telemetry, ads, o analytics ping ang ZX Hyper. Kumokonekta lang ito sa github.com/zzxxzzxxzx/ZX-Hyper para maghanap ng update at game/FAQ lists.</string>
     <string name="log_empty">Wala pa. Lalabas dito ang actions tulad ng Apply at pagpili.</string>
     <string name="cl_50_title">1.0.0 · Unang release ng ZX Hyper</string>
     <string name="cl_50_1">Bagong four-tab layout na may floating Liquid Glass bar at 120 Hz spring animations</string>

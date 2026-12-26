@@ -19,7 +19,7 @@ import org.json.JSONObject;
  * tools/update_catalog.py builds it daily on the server; the app bundles a copy and fetches newer ones.
  */
 final class Phones {
-    private static final String REMOTE_URL = "https://hyper120.aten-systems.site/phones.json";
+    private static final String REMOTE_URL = "https://raw.githubusercontent.com/zzxxzzxxzx/ZX-Hyper/main/res/raw/phones.json";
     private static final String PREFS = "hyper120_phones";
     private static volatile List<JSONObject> all = new ArrayList<>();
     private static volatile int version = -1;

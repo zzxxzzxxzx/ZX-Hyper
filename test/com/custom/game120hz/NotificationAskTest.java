@@ -117,8 +117,7 @@ public class NotificationAskTest {
         ActivityController<OnboardingActivity> guide = Robolectric.buildActivity(OnboardingActivity.class).setup();
         c = guide;
         OnboardingActivity a = guide.get();
-        ReflectionHelpers.setField(a, "page", 3);
-        ReflectionHelpers.setField(a, "supportSecondsLeft", 0);
+        ReflectionHelpers.setField(a, "page", 2);
         TextView next = ReflectionHelpers.getField(a, "nextBtn");
         next.performClick();
         return a;

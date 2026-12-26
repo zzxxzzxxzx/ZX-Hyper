@@ -1,0 +1,4 @@
+- Fixed: update checker now uses zzxxzzxxzx/ZX-Hyper GitHub Releases directly (no longer prompts for upstream v5.1)
+- Switched all catalog feeds, FAQ, About links and privacy text to zzxxzzxxzx/ZX-Hyper
+- Removed upstream telemetry ping completely
+- Removed all donate/coffee/beta banners, prompts and the onboarding donate step

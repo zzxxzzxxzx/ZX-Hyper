@@ -14,7 +14,7 @@ import org.json.JSONObject;
  * data/community.json; the app bundles a copy and fetches newer ones from the website daily.
  */
 final class Community {
-    private static final String REMOTE_URL = "https://hyper120.aten-systems.site/community.json";
+    private static final String REMOTE_URL = "https://raw.githubusercontent.com/zzxxzzxxzx/ZX-Hyper/main/res/raw/community.json";
     private static final String PREFS = "hyper120_community";
     private static volatile JSONObject games = new JSONObject();
     private static volatile int version = -1;
